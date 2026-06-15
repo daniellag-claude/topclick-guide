@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Top Click Media — How It All Works</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b8cff'/%3E%3Cpath d='M8 19 a8 8 0 0 1 16 0 z' fill='%23ffb547'/%3E%3Crect x='6' y='17.6' width='20' height='3.4' rx='1.7' fill='%23ffc870'/%3E%3Crect x='14.5' y='8.5' width='3' height='4' rx='1.5' fill='%23ffc870'/%3E%3Ccircle cx='13' cy='15' r='1.1' fill='%231f2733'/%3E%3Ccircle cx='19' cy='15' r='1.1' fill='%231f2733'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b8cff'/%3E%3Cpath d='M8 19 a8 8 0 0 1 16 0 z' fill='%23ffb547'/%3E%3Crect x='6' y='17.6' width='20' height='3.4' rx='1.7' fill='%23ffc870'/%3E%3Crect x='14.5' y='8.5' width='3' height='4' rx='1.5' fill='%23ffc870'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1320; --bg2:#151a2b;
+    --card:rgba(255,255,255,.04); --cardSolid:#1a2032;
+    --ink:#eef2fb; --soft:#9aa6c2; --faint:#6c7894;
+    --line:rgba(255,255,255,.09);
+    --track:#5b8cff; --data:#2dd4a7; --paid:#ffb547; --seo:#b388ff;
+    --creative:#ff7aa2; --report:#46c2f2; --social:#38bdf8;
+    --shadow:0 12px 40px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(91,140,255,.18), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(179,136,255,.14), transparent 55%),
+      var(--bg);
+    min-height:100vh;
+  }
+
+  /* hero */
+  header.hero{ text-align:center; padding:64px 20px 8px; position:relative; }
+  .eyebrow{ font-size:13px; letter-spacing:3px; text-transform:uppercase; color:var(--track); font-weight:700; }
+  header.hero h1{
+    margin:10px 0 12px; font-size:clamp(28px,5vw,46px); font-weight:800; letter-spacing:-1px;
+    background:linear-gradient(120deg,#fff 20%,#bcd0ff 60%,#d9c4ff 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  header.hero p.sub{ margin:0 auto; max-width:620px; color:var(--soft); font-size:16px; }
+
+  .controls{ display:flex; justify-content:center; gap:10px; margin:22px 0 6px; flex-wrap:wrap; }
+  .controls button{
+    border:1px solid var(--line); background:var(--card); color:var(--ink);
+    border-radius:12px; padding:10px 18px; font:inherit; font-weight:600; font-size:14px;
+    cursor:pointer; backdrop-filter:blur(8px); transition:.15s;
+  }
+  .controls button:hover{ border-color:rgba(255,255,255,.25); transform:translateY(-1px); }
+  .controls button.on{ background:linear-gradient(120deg,var(--track),#7aa0ff); border-color:transparent; color:#08101f; }
+
+  .searchbar{ display:flex; justify-content:center; margin:14px 0 0; }
+  .searchbar input{
+    width:min(420px,90%); padding:12px 16px; border-radius:14px; border:1px solid var(--line);
+    background:var(--card); color:var(--ink); font:inherit; font-size:15px; outline:none; backdrop-filter:blur(8px);
+  }
+  .searchbar input::placeholder{ color:var(--faint); }
+  .searchbar input:focus{ border-color:var(--track); }
+
+  /* ===== welcome home ===== */
+  #home{ display:none; } #home.show{ display:block; }
+  .homewrap{ max-width:760px; margin:0 auto; text-align:center; }
+  .homewelcome{ color:var(--soft); font-size:16.5px; margin:8px auto 28px; max-width:560px; }
+  .routes{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media(max-width:560px){ .routes{ grid-template-columns:1fr; } }
+  .route{ display:flex; gap:16px; align-items:flex-start; text-align:left; cursor:pointer;
+    background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02)); border:1px solid var(--line);
+    border-radius:20px; padding:24px 22px; box-shadow:var(--shadow); transition:.18s; font:inherit; color:var(--ink); }
+  .route:hover{ transform:translateY(-4px); border-color:rgba(255,255,255,.28); box-shadow:0 18px 44px rgba(0,0,0,.45); }
+  .route .rico{ font-size:34px; line-height:1; flex:0 0 auto; }
+  .route .rtext h3{ margin:0 0 5px; font-size:19px; }
+  .route .rtext p{ margin:0; color:var(--soft); font-size:14px; line-height:1.5; }
+  .route .rgo{ color:var(--track); font-weight:700; font-size:13px; margin-top:11px; display:inline-block; }
+  .homelinks{ margin-top:28px; display:flex; gap:20px; justify-content:center; flex-wrap:wrap; }
+  .homelinks button{ background:none; border:0; color:var(--soft); font:inherit; font-size:13.5px; cursor:pointer; text-decoration:underline; }
+  .homelinks button:hover{ color:var(--ink); }
+
+  .wrap{ max-width:1120px; margin:0 auto; padding:14px 22px 90px; }
+
+  /* big picture */
+  .intro{
+    background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+    border:1px solid var(--line); border-radius:20px; padding:24px 28px; box-shadow:var(--shadow);
+    margin:26px 0 8px;
+  }
+  .intro h2{ margin:0 0 8px; font-size:19px; }
+  .intro p{ margin:0; color:var(--soft); }
+  .intro b{ color:var(--ink); }
+
+  /* Paid vs SEO branching diagram */
+  .diagram{ margin:24px 0 6px; }
+  .diagram .root{ display:table; margin:0 auto; background:linear-gradient(120deg,var(--track),#7aa0ff);
+    color:#08101f; font-weight:800; padding:13px 24px; border-radius:14px; text-align:center; font-size:15.5px; box-shadow:var(--shadow); }
+  .diagram .stem{ width:2px; height:20px; background:linear-gradient(var(--track),var(--line)); margin:0 auto; }
+  .split{ display:flex; gap:16px; align-items:stretch; }
+  @media(max-width:680px){ .split{ flex-direction:column; } }
+  .col{ flex:1; border:1px solid var(--line); border-radius:18px; padding:18px 18px 14px;
+    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015)); box-shadow:var(--shadow); }
+  .col.paid{ border-top:3px solid var(--paid); } .col.seo{ border-top:3px solid var(--seo); }
+  .col.social{ border-top:3px solid var(--social); } .col.social .leaf{ border-left:3px solid var(--social); }
+  .colhead{ font-size:19px; font-weight:800; }
+  .colhead span{ display:block; font-size:12.5px; font-weight:500; color:var(--soft); margin-top:4px; }
+  .col .leaf{ margin:9px 0 0; padding:9px 12px; background:rgba(255,255,255,.03); border:1px solid var(--line);
+    border-radius:10px; font-size:13.5px; }
+  .col .leaf b{ color:var(--ink); }
+  .col.paid .leaf{ border-left:3px solid var(--paid); } .col.seo .leaf{ border-left:3px solid var(--seo); }
+  .vs{ align-self:center; flex:0 0 auto; width:46px; height:46px; border-radius:50%; background:var(--cardSolid);
+    border:1px solid var(--line); display:grid; place-items:center; font-weight:800; color:var(--soft); font-size:14px; box-shadow:var(--shadow); }
+
+  /* soft-launch chat */
+  .startcta{ display:inline-flex; align-items:center; gap:8px; margin:6px auto 0; border:0; cursor:pointer;
+    background:linear-gradient(120deg,#2dd4a7,#46c2f2); color:#08101f; font:inherit; font-weight:700; font-size:15px;
+    padding:13px 24px; border-radius:30px; box-shadow:0 10px 30px rgba(45,212,167,.35); animation:pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ box-shadow:0 10px 30px rgba(45,212,167,.3); transform:scale(1); }
+    50%{ box-shadow:0 14px 40px rgba(45,212,167,.5); transform:scale(1.03); } }
+  .startcta .nb{ background:#08101f; color:#2dd4a7; font-size:10px; padding:2px 7px; border-radius:20px; font-weight:800; letter-spacing:.5px; }
+
+  .chatscrim{ position:fixed; inset:0; background:rgba(6,9,18,.7); backdrop-filter:blur(5px); display:none;
+    align-items:center; justify-content:center; padding:18px; z-index:80; }
+  .chatscrim.show{ display:flex; animation:fade .2s ease; }
+  .chat{ width:100%; max-width:420px; height:min(640px,90vh); background:var(--cardSolid); border:1px solid var(--line);
+    border-radius:24px; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 40px 100px rgba(0,0,0,.6); animation:pop .22s ease; }
+  .chat .chead{ display:flex; align-items:center; gap:12px; padding:16px 18px; background:linear-gradient(120deg,rgba(45,212,167,.18),rgba(70,194,242,.12));
+    border-bottom:1px solid var(--line); }
+  .chat .chead .av{ width:42px; height:42px; border-radius:50%; background:#5b8cff; display:grid; place-items:center; font-size:22px; flex:0 0 auto; }
+  .chat .chead .nm{ font-weight:700; font-size:15px; } .chat .chead .st{ font-size:12px; color:#2dd4a7; display:flex; align-items:center; gap:5px; }
+  .chat .chead .st::before{ content:''; width:7px; height:7px; border-radius:50%; background:#2dd4a7; box-shadow:0 0 8px #2dd4a7; }
+  .chat .chead .x{ margin-left:auto; background:rgba(255,255,255,.1); border:0; color:var(--ink); width:34px; height:34px; border-radius:50%; cursor:pointer; font-size:18px; }
+  .chat .feed{ flex:1; overflow-y:auto; padding:18px 16px; display:flex; flex-direction:column; gap:10px; }
+  .msg{ max-width:82%; padding:11px 14px; border-radius:16px; font-size:14.5px; line-height:1.5; animation:fade .25s ease; }
+  .msg.bot{ background:rgba(255,255,255,.06); border:1px solid var(--line); border-bottom-left-radius:5px; align-self:flex-start; }
+  .msg.me{ background:linear-gradient(120deg,var(--track),#7aa0ff); color:#08101f; font-weight:600; border-bottom-right-radius:5px; align-self:flex-end; }
+  .typing-d{ align-self:flex-start; background:rgba(255,255,255,.06); border:1px solid var(--line); border-radius:16px; border-bottom-left-radius:5px; padding:13px 16px; display:flex; gap:4px; }
+  .typing-d i{ width:7px; height:7px; border-radius:50%; background:var(--soft); animation:blink 1.2s infinite; }
+  .typing-d i:nth-child(2){ animation-delay:.2s } .typing-d i:nth-child(3){ animation-delay:.4s }
+  @keyframes blink{ 0%,60%,100%{opacity:.3; transform:translateY(0)} 30%{opacity:1; transform:translateY(-3px)} }
+  .chat .choices{ padding:12px 16px 16px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:8px; }
+  .chat .choices button{ width:100%; text-align:left; background:rgba(91,140,255,.12); border:1px solid rgba(91,140,255,.32);
+    color:#cdd9ff; border-radius:12px; padding:12px 14px; font:inherit; font-size:14px; font-weight:600; cursor:pointer; transition:.15s; }
+  .chat .choices button:hover{ background:rgba(91,140,255,.22); transform:translateY(-1px); }
+
+  /* flow */
+  .flow{ display:flex; gap:8px; align-items:stretch; flex-wrap:wrap; margin:22px 0 4px; }
+  .flow .step{
+    flex:1 1 190px; background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:16px 18px; box-shadow:var(--shadow); position:relative; overflow:hidden;
+  }
+  .flow .step::before{ content:''; position:absolute; left:0; top:0; bottom:0; width:4px; }
+  .flow .step.s1::before{background:var(--track)} .flow .step.s2::before{background:var(--data)}
+  .flow .step.s3::before{background:var(--paid)} .flow .step.s4::before{background:var(--report)}
+  .flow .step .n{ font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--faint); font-weight:700; }
+  .flow .step b{ display:block; font-size:16px; margin:2px 0 3px; }
+  .flow .step span{ font-size:13.5px; color:var(--soft); }
+  .flow .arrow{ display:flex; align-items:center; color:var(--faint); font-size:22px; }
+  @media(max-width:780px){ .flow .arrow{ transform:rotate(90deg); width:100%; justify-content:center; } }
+
+  .callout{
+    margin:18px 0 6px; border-radius:16px; padding:18px 22px; font-size:15px;
+    background:linear-gradient(120deg,rgba(91,140,255,.16),rgba(70,194,242,.10));
+    border:1px solid rgba(91,140,255,.35); display:flex; gap:14px; align-items:flex-start;
+  }
+  .callout .ic{ font-size:24px; line-height:1; }
+  .callout b{ color:#bcd0ff; }
+
+  /* category tabs */
+  .tooltabs{ display:flex; flex-wrap:wrap; gap:9px; margin:34px 0 6px; }
+  .tooltabs button{ border:1px solid var(--line); background:var(--card); color:var(--soft); border-radius:30px;
+    padding:10px 17px; font:inherit; font-weight:600; font-size:13.5px; cursor:pointer; display:inline-flex;
+    align-items:center; gap:8px; transition:.15s; backdrop-filter:blur(8px); }
+  .tooltabs button:hover{ border-color:rgba(255,255,255,.28); color:var(--ink); transform:translateY(-1px); }
+  .tooltabs button.on{ color:#08101f; border-color:transparent; font-weight:700; }
+  .tooltabs button .dot{ width:9px; height:9px; box-shadow:none; }
+  .tooltabs button.on .dot{ background:#08101f !important; }
+
+  /* progress tracker */
+  .progresswrap{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:15px 18px; margin:34px 0 0; box-shadow:var(--shadow); }
+  .progresswrap .ptext{ font-size:14px; color:var(--soft); margin-bottom:9px; font-weight:600; }
+  .progresswrap .ptext b{ color:var(--ink); }
+  .pbar{ height:10px; background:rgba(255,255,255,.08); border-radius:20px; overflow:hidden; }
+  .pfill{ height:100%; width:0; background:linear-gradient(120deg,#2dd4a7,#46c2f2); border-radius:20px; transition:width .45s ease; }
+  .pcats{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .pcat{ display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.03); border:1px solid var(--line);
+    border-radius:20px; padding:7px 13px; font:inherit; font-size:12.5px; color:var(--soft); cursor:pointer; transition:.15s; }
+  .pcat:hover{ border-color:rgba(255,255,255,.28); color:var(--ink); transform:translateY(-1px); }
+  .pcat .cdot{ width:8px; height:8px; border-radius:50%; }
+  .pcat b{ color:var(--ink); }
+  .pcat.full{ border-color:rgba(45,212,167,.5); }
+  .pcat.full, .pcat.full b{ color:#2dd4a7; }
+  .preset{ margin-top:12px; background:none; border:0; color:var(--faint); font:inherit; font-size:12px; cursor:pointer; text-decoration:underline; padding:0; }
+  .preset:hover{ color:var(--soft); }
+  .tooltabs button .tcount{ font-size:11px; font-weight:800; opacity:.85; margin-left:2px; }
+  /* learnt badge on cards */
+  .tcard .lrnbadge{ position:absolute; top:12px; right:12px; width:24px; height:24px; border-radius:50%;
+    background:#2dd4a7; color:#08101f; display:none; align-items:center; justify-content:center; font-size:14px; font-weight:800; }
+  .tcard.learnt{ border-color:rgba(45,212,167,.5); }
+  .tcard.learnt .lrnbadge{ display:flex; }
+  .tcard.learnt .open{ color:#2dd4a7; }
+
+  /* groups */
+  .group{ margin-top:18px; }
+  .group h3{
+    display:flex; align-items:center; gap:12px; font-size:14px; margin:0 0 16px;
+    text-transform:uppercase; letter-spacing:1.4px; color:var(--soft); font-weight:700;
+  }
+  .group h3 .bar{ height:1px; flex:1; background:var(--line); }
+  .dot{ width:11px; height:11px; border-radius:50%; box-shadow:0 0 14px currentColor; }
+
+  .cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; }
+  .tcard{
+    position:relative; background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+    border:1px solid var(--line); border-radius:18px; padding:20px 18px 16px; cursor:pointer;
+    transition:.18s; overflow:hidden;
+  }
+  .tcard::after{ content:''; position:absolute; inset:0 0 auto 0; height:3px; background:var(--accent); opacity:.9; }
+  .tcard:hover{ transform:translateY(-4px); border-color:rgba(255,255,255,.22);
+    box-shadow:0 18px 44px rgba(0,0,0,.45), 0 0 0 1px var(--accent) inset; }
+  .tcard .icon{
+    width:46px; height:46px; border-radius:13px; display:grid; place-items:center; font-size:23px;
+    background:var(--accentBg); margin-bottom:12px;
+  }
+  .tcard h4{ margin:0 0 5px; font-size:17px; font-weight:700; }
+  .tcard .one{ margin:0; color:var(--soft); font-size:13.5px; }
+  .tcard .meta{ display:flex; gap:8px; margin-top:14px; align-items:center; flex-wrap:wrap; }
+  .pill{ font-size:11px; font-weight:600; padding:4px 9px; border-radius:20px; background:rgba(255,255,255,.07); color:var(--soft); border:1px solid var(--line); }
+  .tcard .open{ margin-left:auto; font-size:12.5px; color:var(--accent); font-weight:600; }
+
+  /* modal */
+  .scrim{ position:fixed; inset:0; background:rgba(6,9,18,.66); backdrop-filter:blur(4px);
+    display:none; align-items:center; justify-content:center; padding:20px; z-index:60; }
+  .scrim.show{ display:flex; animation:fade .18s ease; }
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .modal{
+    background:var(--cardSolid); border:1px solid var(--line); border-radius:22px;
+    max-width:640px; width:100%; max-height:90vh; overflow:auto; box-shadow:0 40px 100px rgba(0,0,0,.6);
+    animation:pop .2s ease;
+  }
+  @keyframes pop{from{transform:scale(.96) translateY(8px);opacity:0}to{transform:none;opacity:1}}
+  .modal .banner{ padding:26px 28px 20px; background:var(--accentBg); border-bottom:1px solid var(--line); position:relative; }
+  .modal .banner .icon{ width:54px; height:54px; border-radius:15px; display:grid; place-items:center; font-size:28px; background:rgba(255,255,255,.12); margin-bottom:12px; }
+  .modal .tag{ font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.8px; color:var(--accent); }
+  .modal h3{ margin:4px 0 2px; font-size:24px; font-weight:800; }
+  .modal .lvl{ font-size:13px; color:var(--soft); }
+  .close{ position:absolute; top:18px; right:18px; background:rgba(255,255,255,.1); border:0;
+    width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:18px; color:var(--ink); }
+  .modal .body{ padding:20px 28px 28px; }
+  .row{ margin:16px 0; }
+  .row .lbl{ font-size:11.5px; text-transform:uppercase; letter-spacing:.8px; color:var(--faint); margin-bottom:5px; font-weight:700; }
+  .row .val{ font-size:15px; color:var(--ink); }
+  .deep{ display:none; }
+  .deep.show{ display:block; animation:fade .2s; }
+  .deep ol{ margin:6px 0 0; padding-left:20px; } .deep ol li{ margin:6px 0; color:var(--ink); }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+  .chip{ font-size:13px; padding:6px 12px; border-radius:20px; background:rgba(91,140,255,.14);
+    border:1px solid rgba(91,140,255,.3); color:#cdd9ff; cursor:pointer; }
+  .jargon{ background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-top:6px; }
+  .jargon div{ margin:6px 0; font-size:14px; } .jargon b{ color:var(--report); }
+  .exbox{ background:rgba(45,212,167,.09); border:1px solid rgba(45,212,167,.32); border-radius:12px;
+    padding:12px 14px; margin-top:6px; font-size:14.5px; color:#d7f5ea; }
+  .deep ul.list{ margin:6px 0 0; padding-left:20px; } .deep ul.list li{ margin:6px 0; color:var(--ink); }
+  /* level selector + panes */
+  .levels{ display:flex; gap:8px; margin:16px 0 4px; }
+  .levels button{ flex:1; border:1px solid var(--line); background:var(--card); color:var(--soft); border-radius:12px;
+    padding:11px 6px; font:inherit; font-weight:700; font-size:13px; cursor:pointer; transition:.15s; }
+  .levels button:hover{ color:var(--ink); border-color:rgba(255,255,255,.28); }
+  .levels button.on{ color:#08101f; border-color:transparent; }
+  .levels button[data-lvl="1"].on{ background:#2dd4a7; }
+  .levels button[data-lvl="2"].on{ background:#ffb547; }
+  .levels button[data-lvl="3"].on{ background:#ff7a90; }
+  .lvlpane ol{ margin:6px 0 0; padding-left:20px; } .lvlpane ol li{ margin:6px 0; color:var(--ink); }
+  .lvlpane ul.list{ margin:6px 0 0; padding-left:20px; } .lvlpane ul.list li{ margin:7px 0; color:var(--ink); }
+  .deep ul.tips{ margin:6px 0 0; padding-left:0; list-style:none; }
+  .deep ul.tips li{ margin:7px 0; padding-left:24px; position:relative; color:var(--ink); }
+  .deep ul.tips li::before{ content:'💡'; position:absolute; left:0; top:0; font-size:14px; }
+  .note{ background:rgba(255,181,71,.10); border:1px dashed rgba(255,181,71,.5);
+    border-radius:12px; padding:12px 14px; font-size:14px; color:#ffd9a0; margin-top:6px; }
+  .btnrow{ margin-top:18px; }
+  button.act{ border:0; border-radius:12px; padding:12px 18px; font:inherit; font-weight:600; cursor:pointer;
+    background:linear-gradient(120deg,var(--accent),rgba(255,255,255,.2)); color:#08101f; width:100%; font-size:14.5px; }
+
+  /* document mode */
+  #doc{ display:none; } #doc.show{ display:block; }
+  .docTool{ background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:20px 24px; margin:14px 0; box-shadow:var(--shadow); page-break-inside:avoid; }
+  .docTool h4{ margin:0 0 2px; font-size:19px; }
+  .docTool .tag{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; }
+
+  footer{ text-align:center; color:var(--faint); font-size:13.5px; padding:20px; }
+  footer b{ color:var(--soft); }
+
+  /* ===== hero desk scene — little guy at his computer ===== */
+  .deskscene{ margin:22px auto 4px; width:min(320px,82%); }
+  .deskscene svg{ width:100%; height:auto; display:block; }
+  .dbar{ transform-box:fill-box; transform-origin:bottom; animation:grow 1.9s ease-in-out infinite alternate; }
+  @keyframes grow{ from{transform:scaleY(.35)} to{transform:scaleY(1)} }
+  .scrnglow{ animation:glow 3s ease-in-out infinite; }
+  @keyframes glow{ 0%,100%{opacity:.45} 50%{opacity:.9} }
+  .typing{ transform-box:fill-box; transform-origin:top center; animation:type .42s ease-in-out infinite alternate; }
+  @keyframes type{ from{transform:translateY(0)} to{transform:translateY(2.2px)} }
+  .steam{ animation:rise 2.4s ease-in-out infinite; transform-box:fill-box; }
+  @keyframes rise{ 0%{opacity:0; transform:translateY(4px)} 40%{opacity:.7} 100%{opacity:0; transform:translateY(-6px)} }
+
+  /* ===== skit stage inside modal ===== */
+  .stage{ position:relative; background:linear-gradient(180deg,rgba(91,140,255,.12),rgba(255,255,255,.02));
+    border:1px solid var(--line); border-radius:16px; padding:14px 16px 16px; margin:2px 0 6px; text-align:center; overflow:hidden; }
+  .stage .skl{ font-size:11.5px; text-transform:uppercase; letter-spacing:.8px; color:var(--faint); font-weight:700; text-align:left; }
+  .stage .scene{ height:108px; display:flex; align-items:flex-end; justify-content:center; gap:6px; margin-top:4px; }
+  .stage .mguy{ width:88px; height:88px; animation:bob 2.6s ease-in-out infinite; flex:0 0 auto; }
+  .stage .prop{ font-size:50px; line-height:1; margin-bottom:14px; }
+  @keyframes popin{ from{transform:scale(.3) translateY(14px);opacity:0} to{transform:none;opacity:1} }
+  .stage .cap{ min-height:40px; margin-top:8px; font-size:15px; font-weight:600; color:var(--ink); }
+  .stage .dots{ display:flex; gap:6px; justify-content:center; margin-top:8px; }
+  .stage .dots i{ width:7px; height:7px; border-radius:50%; background:var(--line); transition:.2s; }
+  .stage .dots i.on{ background:var(--accent); transform:scale(1.25); }
+  .stage .replay{ position:absolute; top:10px; right:10px; background:rgba(255,255,255,.12); border:0;
+    color:var(--ink); border-radius:8px; padding:5px 10px; font:inherit; font-size:12px; cursor:pointer; }
+
+  /* ===== learn view ===== */
+  #learn{ display:none; } #learn.show{ display:block; }
+  /* ===== how-to view ===== */
+  #howto{ display:none; } #howto.show{ display:block; }
+  .guide{ background:var(--card); border:1px solid var(--line); border-radius:14px; margin:10px 0; overflow:hidden; box-shadow:var(--shadow); }
+  .ghead{ padding:16px 20px; cursor:pointer; display:flex; align-items:center; gap:13px; }
+  .ghead:hover{ background:rgba(255,255,255,.03); }
+  .ghead .gicon{ font-size:22px; flex:0 0 auto; }
+  .ghead .gtitle{ flex:1; }
+  .ghead .gtitle b{ display:block; font-size:16px; }
+  .ghead .gtitle span{ font-size:12.5px; color:var(--faint); }
+  .ghead .chev{ color:var(--soft); font-size:18px; transition:transform .2s; flex:0 0 auto; }
+  .guide.open .ghead .chev{ transform:rotate(90deg); }
+  .gbody{ display:none; padding:0 20px 18px 55px; }
+  .guide.open .gbody{ display:block; animation:fade .25s ease; }
+  .gbody ol{ margin:0; padding-left:20px; } .gbody ol li{ margin:9px 0; }
+  .gbody .gtip{ margin-top:14px; font-size:13.5px; color:#d7f5ea; background:rgba(45,212,167,.09);
+    border:1px solid rgba(45,212,167,.3); border-radius:10px; padding:10px 13px; }
+  .learnSec{ background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+    border:1px solid var(--line); border-radius:20px; padding:26px 30px; margin:18px 0; box-shadow:var(--shadow); }
+  .learnSec h2{ margin:0 0 8px; font-size:23px; }
+  .learnSec h3{ margin:18px 0 8px; font-size:17px; color:#cdd9ff; }
+  .learnSec p{ color:var(--soft); margin:8px 0; } .learnSec b{ color:var(--ink); }
+  .steps5{ display:grid; gap:10px; margin-top:12px; }
+  .steps5 .s{ display:flex; gap:12px; align-items:flex-start; background:rgba(255,255,255,.03);
+    border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .steps5 .num{ flex:0 0 28px; height:28px; border-radius:8px; background:linear-gradient(120deg,var(--track),#7aa0ff);
+    color:#08101f; font-weight:800; display:grid; place-items:center; }
+  .steps5 .s div b{ color:var(--ink); }
+  .intentgrid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-top:10px; }
+  .intentgrid .ic{ background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .intentgrid .ic b{ color:#9bd; }
+  .glossary{ display:grid; grid-template-columns:repeat(auto-fit,minmax(248px,1fr)); gap:10px; margin-top:12px; }
+  .gterm{ background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .gterm b{ display:block; color:#cdd9ff; margin-bottom:3px; font-size:14.5px; }
+  .gterm span{ color:var(--soft); font-size:13.5px; }
+  /* how apps connect */
+  .pipeline{ display:flex; gap:8px; flex-wrap:wrap; margin:16px 0 6px; align-items:stretch; }
+  .pipeline .pstage{ flex:1 1 150px; background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:12px; padding:13px 15px; border-top:3px solid var(--track); }
+  .pipeline .pstage:nth-child(2){ border-top-color:var(--data); }
+  .pipeline .pstage:nth-child(3){ border-top-color:var(--paid); }
+  .pipeline .pstage:nth-child(4){ border-top-color:var(--report); }
+  .pipeline .pstage b{ display:block; color:var(--ink); margin-bottom:4px; font-size:15px; }
+  .pipeline .pstage span{ font-size:13px; color:var(--soft); }
+  .conns{ display:grid; gap:10px; margin-top:10px; }
+  .conn{ background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:12px; padding:13px 15px; }
+  .conn .line{ font-weight:700; color:#cdd9ff; margin-bottom:4px; font-size:14.5px; }
+  .conn .ar{ color:var(--track); margin:0 5px; }
+  .conn p{ margin:0; font-size:13.5px; color:var(--soft); }
+  /* google ad mock */
+  .adcard{ background:#fff; color:#202124; border-radius:12px; padding:16px 18px; max-width:540px;
+    margin:14px 0; font-family:arial,Helvetica,sans-serif; box-shadow:0 10px 30px rgba(0,0,0,.3); }
+  .adcard .u{ font-size:12px; color:#202124; margin-bottom:4px; }
+  .adcard .u b{ background:#000; color:#fff; padding:1px 5px; border-radius:3px; margin-right:7px; font-size:10px; vertical-align:middle; }
+  .adcard .title{ color:#1a0dab; font-size:21px; line-height:1.3; margin:6px 0 5px; font-weight:400; }
+  .adcard .desc{ font-size:14px; color:#4d5156; line-height:1.5; }
+  .seg{ padding:1px 4px; border-radius:4px; font-weight:600; }
+  .h1c{ background:#cfe0ff; color:#0b3a9c; } .h2c{ background:#cdebd9; color:#0c6b3c; }
+  .h3c{ background:#e6d9ff; color:#5a2db0; } .d1c{ background:#ffe6c2; color:#8a5200; } .d2c{ background:#ffd9e3; color:#a01545; }
+  .legend{ display:grid; gap:9px; margin-top:6px; }
+  .legend .li{ display:flex; gap:12px; align-items:flex-start; font-size:14.5px; }
+  .legend .k{ font-weight:800; flex:0 0 34px; text-align:center; border-radius:6px; padding:2px 0; font-size:13px; }
+
+  /* ===== mascot — the little work man ===== */
+  #buddy{ position:fixed; right:22px; bottom:22px; z-index:70; width:120px; user-select:none; }
+  #buddy .bubble{
+    position:absolute; bottom:108px; right:0; width:210px; background:#fff; color:#1a2032;
+    border-radius:14px; padding:12px 14px; font-size:13.5px; line-height:1.45; font-weight:500;
+    box-shadow:0 14px 36px rgba(0,0,0,.4); opacity:0; transform:translateY(8px) scale(.96);
+    transition:.25s; pointer-events:none;
+  }
+  #buddy .bubble::after{ content:''; position:absolute; bottom:-8px; right:34px; border:8px solid transparent;
+    border-top-color:#fff; border-bottom:0; }
+  #buddy.talk .bubble{ opacity:1; transform:none; }
+  #buddy .guy{ width:110px; height:110px; margin-left:6px; cursor:pointer; transform-origin:bottom center;
+    animation:bob 2.6s ease-in-out infinite; }
+  @keyframes bob{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+  #buddy .guy:hover{ animation:wiggle .5s ease; }
+  @keyframes wiggle{ 0%,100%{transform:rotate(0)} 25%{transform:rotate(-7deg)} 75%{transform:rotate(7deg)} }
+  .arm-r{ transform-origin:74px 64px; animation:wave 2.6s ease-in-out infinite; }
+  @keyframes wave{ 0%,100%{transform:rotate(0)} 50%{transform:rotate(-22deg)} }
+  .tool-spin{ transform-origin:88px 60px; animation:spin 3s linear infinite; }
+  @keyframes spin{ from{transform:rotate(0)} to{transform:rotate(360deg)} }
+
+  @media print{
+    #buddy{ display:none !important; }
+    body{ background:#fff; color:#111; }
+    .controls,.searchbar,.deskscene,.startcta,.flow .arrow,.tcard .open,header.hero p.sub,.eyebrow{ display:none !important; }
+    #map,#learn,#howto,#home{ display:none !important; } #doc{ display:block !important; }
+    .docTool{ box-shadow:none; border-color:#ccc; } .note{ color:#7a5a10; }
+    header.hero h1{ -webkit-text-fill-color:#111; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">Top Click Media</div>
+  <h1>How It All Works</h1>
+  <p class="sub">Everything we do at Top Click, explained simply.</p>
+  <div class="controls">
+    <button id="btnHome" class="on" onclick="showMode('home')">🏠 Home</button>
+    <button id="btnMap" onclick="showMode('map')">🗺️ Tools</button>
+    <button id="btnLearn" onclick="showMode('learn')">🎓 Learn</button>
+    <button id="btnHowto" onclick="showMode('howto')">🛠️ How-to</button>
+    <button id="btnDoc" onclick="showMode('doc')">📄 Document</button>
+  </div>
+  <div class="deskscene">
+    <svg viewBox="0 0 280 180" xmlns="http://www.w3.org/2000/svg">
+      <!-- floor shadow -->
+      <ellipse cx="140" cy="168" rx="116" ry="8" fill="rgba(0,0,0,.28)"/>
+      <!-- chair back -->
+      <rect x="66" y="86" width="48" height="52" rx="12" fill="#333c59"/>
+      <rect x="72" y="92" width="36" height="40" rx="9" fill="#3c466a"/>
+      <!-- worker torso -->
+      <rect x="73" y="92" width="36" height="46" rx="13" fill="#5b8cff"/>
+      <rect x="73" y="92" width="36" height="13" rx="13" fill="#74a0ff"/>
+      <!-- head + hard hat -->
+      <circle cx="91" cy="80" r="14" fill="#ffd9b5"/>
+      <path d="M76 79 a15 15 0 0 1 30 0 z" fill="#ffb547"/>
+      <rect x="72" y="78" width="38" height="5" rx="2.5" fill="#ffc870"/>
+      <rect x="88" y="63" width="6" height="8" rx="3" fill="#ffc870"/>
+      <circle cx="90" cy="80" r="2.2" fill="#2a2a2a"/>
+      <circle cx="99" cy="80" r="2.2" fill="#2a2a2a"/>
+      <path d="M89 85 q5 4 10 0" stroke="#2a2a2a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <!-- desk surface -->
+      <rect x="28" y="128" width="224" height="9" rx="3" fill="#2a3350"/>
+      <rect x="28" y="137" width="224" height="7" rx="2" fill="#222a42"/>
+      <!-- keyboard -->
+      <rect x="54" y="123" width="66" height="7" rx="2" fill="#465277"/>
+      <!-- typing arms + hands -->
+      <g class="typing">
+        <rect x="66" y="113" width="17" height="8" rx="4" fill="#5b8cff"/>
+        <rect x="100" y="113" width="17" height="8" rx="4" fill="#5b8cff"/>
+        <circle cx="64" cy="121" r="5" fill="#ffd9b5"/>
+        <circle cx="118" cy="121" r="5" fill="#ffd9b5"/>
+      </g>
+      <!-- coffee mug + steam -->
+      <g>
+        <path class="steam" d="M134 110 q3 -4 0 -8" stroke="#9fb0d0" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <rect x="128" y="116" width="13" height="12" rx="2" fill="#eef2fb"/>
+        <path d="M141 119 h3 a3 3 0 0 1 0 6 h-3" stroke="#eef2fb" stroke-width="2" fill="none"/>
+      </g>
+      <!-- monitor -->
+      <rect x="156" y="68" width="92" height="56" rx="7" fill="#0e1830" stroke="#3a4663" stroke-width="2"/>
+      <rect class="scrnglow" x="160" y="72" width="84" height="48" rx="4" fill="rgba(91,140,255,.10)"/>
+      <!-- screen bars -->
+      <rect class="dbar" x="166" y="86"  width="12" height="30" rx="2" fill="#5b8cff" style="animation-delay:0s"/>
+      <rect class="dbar" x="184" y="78"  width="12" height="38" rx="2" fill="#2dd4a7" style="animation-delay:.3s"/>
+      <rect class="dbar" x="202" y="92"  width="12" height="24" rx="2" fill="#ffb547" style="animation-delay:.6s"/>
+      <rect class="dbar" x="220" y="82"  width="12" height="34" rx="2" fill="#46c2f2" style="animation-delay:.9s"/>
+      <!-- monitor stand -->
+      <rect x="198" y="124" width="8" height="8" fill="#3a4663"/>
+      <rect x="186" y="131" width="32" height="4" rx="2" fill="#3a4663"/>
+    </svg>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== HOME VIEW ===== -->
+  <div id="home" class="home">
+    <div class="homewrap">
+      <p class="homewelcome">Hi! 👋 I'm your guide. This little site teaches you everything we do at Top Click, from scratch. Where do you want to start?</p>
+      <div class="routes">
+        <button class="route" onclick="openChat()"><span class="rico">💬</span><span class="rtext"><h3>I'm brand new</h3><p>Chat with me and I'll explain digital marketing in plain English.</p><span class="rgo">Start chatting →</span></span></button>
+        <button class="route" onclick="showMode('learn')"><span class="rico">🎓</span><span class="rtext"><h3>Learn the basics</h3><p>Short, simple lessons on keywords, SEO, paid ads, social and more.</p><span class="rgo">Open lessons →</span></span></button>
+        <button class="route" onclick="showMode('map')"><span class="rico">🗺️</span><span class="rtext"><h3>Explore the tools</h3><p>All the apps we use, what each one does and how to use it.</p><span class="rgo">See the tools →</span></span></button>
+        <button class="route" onclick="showMode('howto')"><span class="rico">🛠️</span><span class="rtext"><h3>How-to guides</h3><p>Step-by-step walkthroughs for the real jobs you'll do.</p><span class="rgo">Open guides →</span></span></button>
+      </div>
+      <div class="homelinks">
+        <button onclick="showMode('doc')">📄 Full document</button>
+        <button onclick="window.print()">🖨️ Save as PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAP VIEW ===== -->
+  <div id="map" style="display:none">
+    <div class="searchbar" style="margin-bottom:8px;"><input id="search" placeholder="🔍 Search tools, e.g. keywords, dashboard, ads…" oninput="filter(this.value)"></div>
+    <div class="intro">
+      <h2>🧭 The big picture, in one breath</h2>
+      <p>We help businesses get found online and turn that attention into leads and sales. To do that we <b>collect</b> data on what people do, <b>measure</b> what's working, <b>run</b> paid ads and SEO to bring more of the right people in, and <b>report</b> it all back in one clean dashboard. Every tool below does one of those four jobs.</p>
+    </div>
+
+    <div class="group" style="margin-top:26px;">
+      <h3><span class="dot" style="color:var(--paid);background:var(--paid)"></span>The three ways we get found &amp; grow<span class="bar"></span></h3>
+      <div class="diagram">
+        <div class="root">🔍 Getting a business found &amp; growing online</div>
+        <div class="stem"></div>
+        <div class="split">
+          <div class="col paid">
+            <div class="colhead">💸 Paid Advertising<span>Instant traffic · you pay per click · stops when you stop paying</span></div>
+            <div class="leaf"><b>Google Ads</b> — paid search at the top of Google</div>
+            <div class="leaf"><b>Google Shopping</b> — product ads via Merchant Centre</div>
+            <div class="leaf"><b>SpeedPPC</b> — build big campaigns &amp; landing pages fast</div>
+            <div class="leaf"><b>Ads Editor</b> — bulk changes offline</div>
+            <div class="leaf"><b>Keyword research</b> — the terms worth bidding on</div>
+          </div>
+          <div class="col seo">
+            <div class="colhead">🌱 SEO (organic)<span>Free traffic · takes months · lasts long-term</span></div>
+            <div class="leaf"><b>Keyword research</b> — Ahrefs &amp; SEMrush</div>
+            <div class="leaf"><b>Content &amp; on-page</b> — the right words on the right pages</div>
+            <div class="leaf"><b>Technical SEO</b> — fix site issues with Screaming Frog</div>
+            <div class="leaf"><b>Backlinks</b> — other sites vouching for yours</div>
+            <div class="leaf"><b>Search Console</b> — monitor rankings &amp; indexing</div>
+            <div class="leaf"><b>Looker Studio</b> — report the growth</div>
+          </div>
+          <div class="col social">
+            <div class="colhead">📱 Social<span>Build an audience &amp; stay front of mind on feeds</span></div>
+            <div class="leaf"><b>Meta Ads</b> — paid Facebook &amp; Instagram campaigns</div>
+            <div class="leaf"><b>Organic posts</b> — regular content on the feed</div>
+            <div class="leaf"><b>Creative</b> — designed in Canva</div>
+            <div class="leaf"><b>Audiences</b> — targeting, retargeting &amp; lookalikes</div>
+            <div class="leaf"><b>Engagement</b> — replies, comments &amp; community</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow">
+      <div class="step s1"><div class="n">Step 1</div><b>Collect</b><span>Tag Manager captures what people do on the site.</span></div>
+      <div class="arrow">→</div>
+      <div class="step s2"><div class="n">Step 2</div><b>Measure</b><span>GA4 &amp; Search Console show what happened.</span></div>
+      <div class="arrow">→</div>
+      <div class="step s3"><div class="n">Step 3</div><b>Do the work</b><span>Paid ads, SEO &amp; creative bring people in.</span></div>
+      <div class="arrow">→</div>
+      <div class="step s4"><div class="n">Step 4</div><b>Report</b><span>Looker Studio pulls it all into one view.</span></div>
+    </div>
+
+    <div class="callout">
+      <div class="ic">💡</div>
+      <div><b>The one thing people miss:</b> link <b>Google Ads</b> and <b>GA4</b> together. On their own, Google Ads shows clicks and GA4 shows behaviour. Linked, you see which ads actually drove what people did on the site — not just who clicked. That link is where the real story lives.</div>
+    </div>
+
+    <div class="progresswrap">
+      <div class="ptext" id="ptext">Your progress</div>
+      <div class="pbar"><div class="pfill" id="pfill"></div></div>
+      <div class="pcats" id="pcats"></div>
+      <button class="preset" id="preset" onclick="resetProgress()">Reset my progress</button>
+    </div>
+    <h3 class="group" style="margin-top:30px;"><span style="display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--soft);font-size:14px;font-weight:700;">The tools, by category<span class="bar"></span></span></h3>
+    <div id="tooltabs" class="tooltabs"></div>
+    <div id="groups"></div>
+    <p id="noresults" style="display:none;text-align:center;color:var(--faint);margin-top:40px;">No tools match that search.</p>
+  </div>
+
+  <!-- ===== DOCUMENT VIEW ===== -->
+  <div id="doc">
+    <div class="intro">
+      <h2>📄 Top Click Media — Tools Handover</h2>
+      <p>The full reference. Everything from the map, expanded. Print this or save it as a PDF for the team.</p>
+    </div>
+    <div id="docList"></div>
+  </div>
+
+  <!-- ===== LEARN VIEW ===== -->
+  <div id="learn" class="learn">
+
+    <div class="learnSec">
+      <h2>🎓 Start here — what we actually do</h2>
+      <p>Top Click is a digital marketing agency. In plain terms: <b>we help businesses get found by the right people online, and turn that attention into real leads and sales.</b> We do that in four ways, and almost every tool you saw on the map plugs into one of them:</p>
+      <div class="steps5">
+        <div class="s"><div class="num">1</div><div><b>SEO (organic growth)</b> — getting clients to show up in Google's free search results, for free, over time. Tools: Search Console, Ahrefs, SEMrush, Screaming Frog.</div></div>
+        <div class="s"><div class="num">2</div><div><b>Paid ads (PPC &amp; social)</b> — paying to appear at the top of Google and in Facebook/Instagram feeds, for results now. Tools: Google Ads, Meta, SpeedPPC, Merchant Centre.</div></div>
+        <div class="s"><div class="num">3</div><div><b>Creative &amp; content</b> — the words and visuals that make people actually click. Tool: Canva.</div></div>
+        <div class="s"><div class="num">4</div><div><b>Tracking &amp; reporting</b> — proving it worked. Tools: Tag Manager, GA4, Looker Studio.</div></div>
+      </div>
+      <p style="margin-top:14px;">Everything starts with one thing though: understanding what people are <b>searching for</b>. That's keywords.</p>
+    </div>
+
+    <div class="learnSec">
+      <h2>🔗 How the apps connect &amp; work together</h2>
+      <p>The tools aren't separate islands. They quietly pass data to each other, and that's where the real power is. First the overall flow, then the key connections explained.</p>
+
+      <div class="pipeline">
+        <div class="pstage"><b>1 · Collect</b><span>Tag Manager captures what people do on the site.</span></div>
+        <div class="pstage"><b>2 · Measure</b><span>GA4 &amp; Search Console record what happened.</span></div>
+        <div class="pstage"><b>3 · Act</b><span>Google Ads, Meta, SpeedPPC, Merchant Centre, SEO tools &amp; Canva bring people in.</span></div>
+        <div class="pstage"><b>4 · Report</b><span>Looker Studio pulls it all into one dashboard.</span></div>
+      </div>
+
+      <h3>The key connections</h3>
+      <div class="conns">
+        <div class="conn"><div class="line">Tag Manager <span class="ar">→</span> GA4, Meta &amp; Google Ads</div><p>GTM sits on the website and sends every action (page views, clicks, form fills) out to your other tools. It's the central pipe that feeds everything.</p></div>
+        <div class="conn"><div class="line">Google Ads <span class="ar">↔</span> GA4</div><p>Linked both ways: GA4 shows what ad-clickers actually do on the site, and you can push GA4 conversions and audiences back into Ads. This is the most important link of all.</p></div>
+        <div class="conn"><div class="line">Search Console <span class="ar">→</span> GA4 &amp; Looker Studio</div><p>Feeds free organic-search data (queries, clicks, positions) into your reporting.</p></div>
+        <div class="conn"><div class="line">Merchant Centre <span class="ar">→</span> Google Ads</div><p>The product feed powers Shopping and Performance Max ads. No feed, no Shopping ads.</p></div>
+        <div class="conn"><div class="line">Google Ads Editor <span class="ar">↔</span> Google Ads</div><p>Download the account, bulk-edit offline, then push the changes back up.</p></div>
+        <div class="conn"><div class="line">Canva <span class="ar">→</span> Meta &amp; Google Ads</div><p>Where the ad creative and social visuals are made, then uploaded into campaigns.</p></div>
+        <div class="conn"><div class="line">Ahrefs, SEMrush &amp; Screaming Frog <span class="ar">→</span> your SEO decisions</div><p>These don't pipe data into the others, they inform strategy: which keywords to chase, what to fix, who to outrank.</p></div>
+        <div class="conn"><div class="line">GA4 + Ads + Search Console + Meta <span class="ar">→</span> Looker Studio</div><p>Everything flows into one dashboard so the client sees the whole picture in one place, instead of five separate logins.</p></div>
+      </div>
+    </div>
+
+    <div class="learnSec">
+      <h2>🔑 Keywords — the heart of everything</h2>
+      <h3>What is a keyword?</h3>
+      <p>A keyword is simply <b>the word or phrase someone types into Google.</b> "plumber near me", "best running shoes", "how to fix a leaking tap" — those are all keywords. Our whole job begins by working out what our client's customers are searching for, then making sure the client shows up for it (through ads or SEO).</p>
+      <p>Not all keywords are equal. We judge each one on three things:</p>
+      <div class="intentgrid">
+        <div class="ic"><b>Volume</b><br>How many people search it each month. Bigger isn't always better.</div>
+        <div class="ic"><b>Difficulty</b><br>How hard it is to rank or compete for. High difficulty = more effort/cost.</div>
+        <div class="ic"><b>Intent</b><br>What the searcher actually wants. This is the big one ↓</div>
+      </div>
+      <h3>Search intent — are they ready to buy?</h3>
+      <div class="intentgrid">
+        <div class="ic"><b>Informational</b><br>"how to unblock a drain" — just learning. Good for blog content, not ads.</div>
+        <div class="ic"><b>Commercial</b><br>"best plumber Joburg" — comparing options. Warming up.</div>
+        <div class="ic"><b>Transactional</b><br>"emergency plumber call now" — ready to act. <b>Gold for ads.</b></div>
+      </div>
+
+      <h3>How we do keyword research</h3>
+      <div class="steps5">
+        <div class="s"><div class="num">1</div><div><b>Brainstorm seed keywords</b> — the obvious terms a customer would use for this business.</div></div>
+        <div class="s"><div class="num">2</div><div><b>Expand them</b> with Ahrefs (Keywords Explorer) or SEMrush (Keyword Magic Tool) to find hundreds of related searches.</div></div>
+        <div class="s"><div class="num">3</div><div><b>Filter</b> by volume, difficulty and intent — keep the ones worth chasing.</div></div>
+        <div class="s"><div class="num">4</div><div><b>Group into themes</b> — tight clusters of similar keywords. Each cluster becomes an ad group or a page.</div></div>
+        <div class="s"><div class="num">5</div><div><b>Put them to work</b> — in Google Ads (paid), in page content and titles (SEO), and in landing pages.</div></div>
+      </div>
+      <p style="margin-top:14px;"><b>Match types (Google Ads):</b> <b>Broad</b> = shows for loosely related searches (widest, riskiest). <b>Phrase</b> = the phrase in order, with extras allowed. <b>Exact</b> = very close to the exact term (tightest). And <b>negative keywords</b> = words you block so you never show for them (e.g. "free", "jobs"). Getting these right is half the battle.</p>
+    </div>
+
+    <div class="learnSec">
+      <h2>📖 Basic concepts, the words explained</h2>
+      <p>Digital marketing is full of jargon. Here are the words you'll hear every day, in plain English. Skim it now, come back when a term trips you up.</p>
+
+      <h3>🌱 SEO words</h3>
+      <div class="glossary">
+        <div class="gterm"><b>Organic</b><span>The free, unpaid search results, not the ads.</span></div>
+        <div class="gterm"><b>SERP</b><span>Search engine results page, what Google shows for a search.</span></div>
+        <div class="gterm"><b>Ranking / position</b><span>Where your page sits in the results. Position 1 is the top.</span></div>
+        <div class="gterm"><b>Crawling</b><span>Google's bots following links and reading your pages.</span></div>
+        <div class="gterm"><b>Indexing</b><span>Whether Google has filed your page in its library (more below).</span></div>
+        <div class="gterm"><b>Keyword</b><span>What someone types into Google to search.</span></div>
+        <div class="gterm"><b>Long-tail keyword</b><span>A longer, specific search, e.g. "blue running shoes size 9".</span></div>
+        <div class="gterm"><b>Search intent</b><span>What the searcher actually wants: to learn, compare or buy.</span></div>
+        <div class="gterm"><b>Backlink</b><span>Another site linking to yours. A vote of trust.</span></div>
+        <div class="gterm"><b>Anchor text</b><span>The clickable words of a link.</span></div>
+        <div class="gterm"><b>Domain authority / rating</b><span>A score of how strong a whole site is.</span></div>
+        <div class="gterm"><b>On-page SEO</b><span>Optimising the page itself: titles, content, headings.</span></div>
+        <div class="gterm"><b>Off-page SEO</b><span>Building reputation off your site, mostly backlinks.</span></div>
+        <div class="gterm"><b>Technical SEO</b><span>The site's plumbing: speed, structure, errors.</span></div>
+        <div class="gterm"><b>Meta title / description</b><span>The headline and blurb Google shows in the results.</span></div>
+      </div>
+
+      <h3>💸 Google Ads words</h3>
+      <div class="glossary">
+        <div class="gterm"><b>PPC</b><span>Pay-per-click. You pay each time someone clicks your ad.</span></div>
+        <div class="gterm"><b>CPC</b><span>Cost per click, what one click costs you.</span></div>
+        <div class="gterm"><b>Impression</b><span>One time your ad was shown to someone.</span></div>
+        <div class="gterm"><b>CTR</b><span>Click-through rate, clicks divided by impressions.</span></div>
+        <div class="gterm"><b>Conversion</b><span>The action you want: a lead, sale or call.</span></div>
+        <div class="gterm"><b>CPA</b><span>Cost per acquisition, what it costs to get one conversion.</span></div>
+        <div class="gterm"><b>ROAS</b><span>Return on ad spend. R5 back per R1 spent = 5x.</span></div>
+        <div class="gterm"><b>Quality Score</b><span>Google's 1–10 rating of how relevant your keyword, ad and page are.</span></div>
+        <div class="gterm"><b>Ad Rank</b><span>What decides your ad's position: roughly bid × quality.</span></div>
+        <div class="gterm"><b>Match type</b><span>How loosely a keyword matches a search: broad, phrase, exact.</span></div>
+        <div class="gterm"><b>Negative keyword</b><span>A term you block so your ad won't show for it.</span></div>
+        <div class="gterm"><b>Campaign</b><span>The top container holding ad groups, budget and settings.</span></div>
+        <div class="gterm"><b>Ad group</b><span>A cluster of closely related keywords and ads.</span></div>
+        <div class="gterm"><b>Bid</b><span>The most you're willing to pay for a click.</span></div>
+        <div class="gterm"><b>Budget</b><span>Your daily or monthly spending cap.</span></div>
+        <div class="gterm"><b>Landing page</b><span>The page people arrive on after clicking your ad.</span></div>
+      </div>
+    </div>
+
+    <div class="learnSec">
+      <h2>🗂️ Indexing — how a page gets onto Google</h2>
+      <p>Before a page can ever show up on Google, it has to be <b>indexed</b>. This is the step people forget, and it's the gatekeeper for everything in SEO. Easiest way to picture it: Google is a giant library, and indexing is getting your page onto the shelves.</p>
+
+      <h3>How it works — crawl → index → rank</h3>
+      <div class="steps5">
+        <div class="s"><div class="num">1</div><div><b>Crawl</b> — Google sends out bots that follow links around the web and read your pages.</div></div>
+        <div class="s"><div class="num">2</div><div><b>Index</b> — Google files the worthwhile pages away in its giant library (the index).</div></div>
+        <div class="s"><div class="num">3</div><div><b>Rank</b> — when someone searches, Google picks the best pages <i>from its index</i> and puts them in order.</div></div>
+      </div>
+
+      <h3>Why it's done — why it matters</h3>
+      <p>If a page isn't in the index, it <b>cannot appear in search at all</b> — no matter how good it is. You can't rank what isn't indexed. That's exactly why we check indexing first whenever a page gets no traffic: there's no point optimising a page Google can't even see.</p>
+
+      <h3>Doing it in Search Console</h3>
+      <div class="steps5">
+        <div class="s"><div class="num">1</div><div><b>Pages / Indexing report</b> — see what's indexed, what isn't, and the reason why not.</div></div>
+        <div class="s"><div class="num">2</div><div><b>URL Inspection</b> — check a single page, then click <b>Request indexing</b> to nudge Google to crawl it sooner.</div></div>
+        <div class="s"><div class="num">3</div><div><b>Submit a sitemap</b> — a map of all your pages so Google can discover them faster.</div></div>
+      </div>
+      <p style="margin-top:14px;"><b>Common reasons a page isn't indexed:</b> a "noindex" tag or robots.txt block, thin or duplicate content, page errors, or Google simply hasn't found it yet. The Pages report names the reason for each one, so you know what to fix.</p>
+    </div>
+
+    <div class="learnSec">
+      <h2>⚡ SpeedPPC — our ad structure</h2>
+      <p>When we build ads in SpeedPPC (and Google Ads generally), every ad follows the same recipe so they stay consistent and convert. A Google search ad has <b>3 headlines</b> (H1, H2, H3) and <b>2 descriptions</b> (D1, D2). Here's exactly what goes in each slot:</p>
+
+      <div class="adcard">
+        <div class="u"><b>Sponsored</b> www.clientsite.co.za</div>
+        <div class="title"><span class="seg h1c">Emergency Plumber Joburg</span> | <span class="seg h2c">Call Now, Same-Day Help</span> | <span class="seg h3c">20 Yrs Trusted &amp; Insured</span></div>
+        <div class="desc"><span class="seg d1c">Burst pipes, blocked drains &amp; geysers fixed fast by qualified pros.</span> <span class="seg d2c">Family-run Joburg business, upfront pricing, no call-out fee.</span></div>
+      </div>
+
+      <div class="legend">
+        <div class="li"><span class="k h1c">H1</span><div><b>Position 1 / the seed keyword.</b> This mirrors what they searched (the seed term). When the ad matches the search word-for-word, it jumps out and earns the click. This is the most important slot.</div></div>
+        <div class="li"><span class="k h2c">H2</span><div><b>The call to action (CTA).</b> Tell them exactly what to do next — "Call Now", "Get a Free Quote", "Book Today".</div></div>
+        <div class="li"><span class="k h3c">H3</span><div><b>About the business — the hook.</b> The reason to choose us over the other ad: trust, experience, a guarantee. Something to pull them in.</div></div>
+        <div class="li"><span class="k d1c">D1</span><div><b>About the product / service.</b> What we actually do — the specifics of the offer.</div></div>
+        <div class="li"><span class="k d2c">D2</span><div><b>About the business.</b> Credibility and reassurance — who we are, why we're safe to choose.</div></div>
+      </div>
+      <p style="margin-top:14px;"><b>Why it works:</b> H1 grabs attention by matching the search, H2 tells them what to do, H3 gives a reason to trust, then the descriptions back it all up with product detail and credibility. Same skeleton every time — just swap the seed keyword per ad group.</p>
+    </div>
+
+    <div class="learnSec">
+      <h2>⚖️ How the Google Ads auction works</h2>
+      <p>People think you win Google Ads by paying the most. You don't. Every time someone searches, Google runs an instant auction, and a relevant ad on a small budget can beat a sloppy one with deep pockets.</p>
+      <div class="steps5">
+        <div class="s"><div class="num">1</div><div><b>Your bid</b> — the most you're willing to pay for a click.</div></div>
+        <div class="s"><div class="num">2</div><div><b>Your Quality Score</b> — Google's 1–10 rating of how relevant your keyword, ad and landing page are to the search.</div></div>
+        <div class="s"><div class="num">3</div><div><b>Ad Rank</b> — roughly bid × Quality Score. This decides whether you show, and in what position.</div></div>
+        <div class="s"><div class="num">4</div><div><b>What you pay</b> — usually less than your max bid, just enough to beat the advertiser below you.</div></div>
+      </div>
+      <p style="margin-top:14px;"><b>Why it matters:</b> good work beats big budgets. A tightly matched keyword, a relevant ad and a strong landing page lift Quality Score, so you rank higher and pay less. That's exactly why we obsess over keyword-to-ad-to-page relevance.</p>
+    </div>
+
+    <div class="learnSec">
+      <h2>🌱 The full SEO process, start to finish</h2>
+      <p>SEO isn't one task, it's a cycle. Here's the order we work in for a client:</p>
+      <div class="steps5">
+        <div class="s"><div class="num">1</div><div><b>Technical audit</b> — fix the foundation: errors, speed, structure (Screaming Frog, Search Console).</div></div>
+        <div class="s"><div class="num">2</div><div><b>Keyword research</b> — find what the client's customers actually search for (Ahrefs / SEMrush).</div></div>
+        <div class="s"><div class="num">3</div><div><b>On-page</b> — put those keywords into titles, headings and page content.</div></div>
+        <div class="s"><div class="num">4</div><div><b>Content</b> — create genuinely useful pages that answer the search better than rivals.</div></div>
+        <div class="s"><div class="num">5</div><div><b>Backlinks</b> — earn links from other sites to build authority and trust.</div></div>
+        <div class="s"><div class="num">6</div><div><b>Monitor &amp; repeat</b> — track rankings and traffic, then keep improving.</div></div>
+      </div>
+      <p style="margin-top:14px;">It takes months, but unlike ads it compounds: the work you do today keeps paying off long after.</p>
+    </div>
+
+    <div class="learnSec">
+      <h2>📱 Social media strategy</h2>
+      <p>Social works on two levels that feed each other:</p>
+      <div class="intentgrid">
+        <div class="ic"><b>Organic</b><br>Regular free posts that build an audience, show personality and earn trust over time.</div>
+        <div class="ic"><b>Paid (Meta)</b><br>Ads that reach far more of the right people, fast, with precise targeting.</div>
+      </div>
+      <h3>The social funnel</h3>
+      <div class="steps5">
+        <div class="s"><div class="num">1</div><div><b>Awareness</b> — posts and cold ads introduce the brand to new people.</div></div>
+        <div class="s"><div class="num">2</div><div><b>Engagement</b> — they interact, follow, and click through to the site.</div></div>
+        <div class="s"><div class="num">3</div><div><b>Conversion</b> — we retarget those warm visitors with an offer, and they buy.</div></div>
+      </div>
+      <p style="margin-top:14px;"><b>The biggest lever is the creative.</b> We design it in Canva and test what actually stops the scroll.</p>
+    </div>
+
+    <div class="learnSec">
+      <h2>📊 Reporting</h2>
+      <p>Reporting is best learnt hands-on, not from a page. Every client's dashboard is set up a little differently. <b>Ask the team to walk you through a live client report</b> in Looker Studio, it'll click far faster seeing the real thing than reading about it here.</p>
+    </div>
+
+  </div>
+
+  <!-- ===== HOW-TO VIEW ===== -->
+  <div id="howto">
+    <div class="intro">
+      <h2>🛠️ How-to guides</h2>
+      <p>Step-by-step walkthroughs for the jobs you'll actually do. Click a guide to open it.</p>
+    </div>
+    <div id="howtoList"></div>
+  </div>
+
+</div>
+
+<!-- modal -->
+<div class="scrim" id="scrim" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="banner" id="mBanner">
+      <button class="close" onclick="closeModal()">×</button>
+      <div class="icon" id="mIcon"></div>
+      <div class="tag" id="mTag"></div>
+      <h3 id="mName"></h3>
+      <div class="lvl" id="mLvl"></div>
+    </div>
+    <div class="body">
+      <div class="stage" id="stage">
+        <button class="replay" onclick="replaySkit()">↻ Replay</button>
+        <div class="skl">▶ Watch how it works</div>
+        <div class="scene">
+          <svg class="mguy" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="113" rx="24" ry="4" fill="rgba(0,0,0,.25)"/>
+            <rect x="46" y="88" width="11" height="22" rx="5" fill="#3a4663"/>
+            <rect x="63" y="88" width="11" height="22" rx="5" fill="#3a4663"/>
+            <rect x="38" y="56" width="44" height="40" rx="13" fill="#5b8cff"/>
+            <rect x="38" y="56" width="44" height="14" rx="13" fill="#74a0ff"/>
+            <rect x="30" y="62" width="12" height="26" rx="6" fill="#5b8cff"/>
+            <g class="arm-r"><rect x="74" y="58" width="12" height="24" rx="6" fill="#5b8cff"/></g>
+            <circle cx="60" cy="42" r="17" fill="#ffd9b5"/>
+            <path d="M40 40 a20 20 0 0 1 40 0 z" fill="#ffb547"/>
+            <rect x="36" y="39" width="48" height="6" rx="3" fill="#ffc870"/>
+            <rect x="57" y="22" width="6" height="9" rx="3" fill="#ffc870"/>
+            <circle cx="54" cy="43" r="2.4" fill="#2a2a2a"/>
+            <circle cx="66" cy="43" r="2.4" fill="#2a2a2a"/>
+            <path d="M53 49 q7 6 14 0" stroke="#2a2a2a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <div class="prop" id="sProp">👷</div>
+        </div>
+        <div class="cap" id="sCap"></div>
+        <div class="dots" id="sDots"></div>
+      </div>
+      <button class="act" id="mChatBtn" onclick="closeModal();openChatAbout(curTool)" style="background:linear-gradient(120deg,#2dd4a7,#46c2f2);margin:8px 0 2px;">💬 Prefer chatting? Explain this to me</button>
+
+      <div class="levels" id="mLevels">
+        <button data-lvl="1" class="on" onclick="setLevel(1)">🟢 Beginner</button>
+        <button data-lvl="2" onclick="setLevel(2)">🟡 Intermediate</button>
+        <button data-lvl="3" onclick="setLevel(3)">🔴 Advanced</button>
+      </div>
+
+      <div class="lvlpane" id="lvl1">
+        <div class="row"><div class="lbl">What it is</div><div class="val" id="mWhat"></div></div>
+        <div class="row"><div class="lbl">What we use it for</div><div class="val" id="mUse"></div></div>
+        <div class="row"><div class="lbl">⚠️ Watch out for</div><div class="val" id="mWatch"></div></div>
+        <div class="row"><div class="lbl">📖 Jargon buster</div><div class="jargon" id="mJargon"></div></div>
+      </div>
+
+      <div class="lvlpane" id="lvl2" style="display:none">
+        <div class="row"><div class="lbl">How to actually use it</div><ol id="mSteps"></ol></div>
+        <div class="row" id="mTasksRow"><div class="lbl">💼 What you'll actually do day to day</div><ul class="list" id="mTasks"></ul></div>
+        <div class="row" id="mExampleRow"><div class="lbl">🧩 A real example</div><div class="exbox" id="mExample"></div></div>
+        <div class="row"><div class="lbl">🔗 Talks to</div><div class="chips" id="mConnects"></div></div>
+      </div>
+
+      <div class="lvlpane" id="lvl3" style="display:none">
+        <div class="row"><div class="lbl">🔴 Advanced techniques (for when you're confident)</div><ul class="list" id="mAdv"></ul></div>
+      </div>
+
+      <button class="act" id="mLearnBtn" onclick="toggleLearnt(curTool)" style="margin-top:14px;">Mark as learnt ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- soft-launch chat -->
+<div class="chatscrim" id="chatscrim" onclick="if(event.target===this)closeChat()">
+  <div class="chat">
+    <div class="chead">
+      <div class="av">👷</div>
+      <div><div class="nm">Top Click Guide</div><div class="st">online</div></div>
+      <button class="x" onclick="closeChat()">×</button>
+    </div>
+    <div class="feed" id="feed"></div>
+    <div class="choices" id="choices"></div>
+  </div>
+</div>
+
+<!-- the little work man -->
+<div id="buddy" onclick="poke()">
+  <div class="bubble" id="bubble">Hi! I'm your guide. Click any tool and I'll walk you through it.</div>
+  <svg class="guy" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <!-- shadow -->
+    <ellipse cx="60" cy="113" rx="26" ry="5" fill="rgba(0,0,0,.25)"/>
+    <!-- legs -->
+    <rect x="46" y="88" width="11" height="22" rx="5" fill="#3a4663"/>
+    <rect x="63" y="88" width="11" height="22" rx="5" fill="#3a4663"/>
+    <!-- body -->
+    <rect x="38" y="56" width="44" height="40" rx="13" fill="#5b8cff"/>
+    <rect x="38" y="56" width="44" height="14" rx="13" fill="#74a0ff"/>
+    <!-- left arm -->
+    <rect x="30" y="62" width="12" height="26" rx="6" fill="#5b8cff"/>
+    <!-- right arm (waves) + spinning wrench -->
+    <g class="arm-r">
+      <rect x="74" y="58" width="12" height="24" rx="6" fill="#5b8cff"/>
+      <g class="tool-spin">
+        <path d="M88 50 l6 -6 a7 7 0 1 1 8 8 l-6 6 -8 -8z" fill="#ffb547"/>
+        <circle cx="98" cy="46" r="3" fill="#1a2032"/>
+      </g>
+    </g>
+    <!-- head -->
+    <circle cx="60" cy="42" r="17" fill="#ffd9b5"/>
+    <!-- hard hat -->
+    <path d="M40 40 a20 20 0 0 1 40 0 z" fill="#ffb547"/>
+    <rect x="36" y="39" width="48" height="6" rx="3" fill="#ffc870"/>
+    <rect x="57" y="22" width="6" height="9" rx="3" fill="#ffc870"/>
+    <!-- face -->
+    <circle cx="54" cy="43" r="2.4" fill="#2a2a2a"/>
+    <circle cx="66" cy="43" r="2.4" fill="#2a2a2a"/>
+    <path d="M53 49 q7 6 14 0" stroke="#2a2a2a" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<footer>Made on my last day. Look after the place. — <b>Daniella</b></footer>
+
+<script>
+const GROUPS = [
+  {key:'track',   name:'Tracking — collect the data',  colour:'var(--track)'},
+  {key:'data',    name:'The data — what happened',      colour:'var(--data)'},
+  {key:'paid',    name:'Paid ads — bring people in',    colour:'var(--paid)'},
+  {key:'seo',     name:'SEO tools — grow organic',      colour:'var(--seo)'},
+  {key:'social',  name:'Social — Facebook & Instagram', colour:'var(--social)'},
+  {key:'creative',name:'Creative — make it look good',  colour:'var(--creative)'},
+  {key:'report',  name:'Reporting — show it all',       colour:'var(--report)'},
+];
+
+const TOOLS = [
+  {
+    g:'track', name:'Google Tag Manager', tag:'Tracking', icon:'🏷️', level:'Intermediate · used weekly',
+    what:"A container that holds all the little tracking codes (\"tags\") on the website, so you can add or change tracking without touching the site's actual code.",
+    use:"Sending data to GA4, Meta and Google Ads whenever someone does something on the site — a page view, a form fill, a button click.",
+    watch:"Changes don't go live until you hit Submit / Publish. Very easy to forget. Always use Preview mode to test a tag before publishing it.",
+    steps:[
+      "Open the container for the client you're working on.",
+      "Three things to know: Tags = the code that fires, Triggers = when it fires, Variables = the info it uses.",
+      "To add tracking: make a Trigger (e.g. \"form submitted\"), make a Tag (e.g. a GA4 event), connect them.",
+      "Click Preview, do the action on the live site, and check the tag fired.",
+      "Happy? Click Submit to publish. Nothing is live until you do."
+    ],
+    connects:['GA4 (Google Analytics 4)','Google Ads','Meta (Facebook & Instagram Ads)'],
+    jargon:[
+      {t:'Tag',d:'a snippet of code that does something, like sending data to GA4.'},
+      {t:'Trigger',d:'the rule for when a tag fires (e.g. on a button click).'},
+      {t:'Container',d:'the box that holds all of one site\'s tags.'}
+    ],
+    note:"Add: which clients have GTM set up, where the login lives, and any custom tags that are fragile or important."
+  },
+  {
+    g:'data', name:'GA4 (Google Analytics 4)', tag:'The data', icon:'📊', level:'Core skill · used daily',
+    what:"Shows what people do on the website: how many visit, where they came from, what pages they see, and what they convert on.",
+    use:"Reporting traffic and conversions, and seeing which channels (organic, paid, social) actually bring results.",
+    watch:"It's event-based and very different from the old Universal Analytics. Data can take 24–48h to settle. \"Users\" vs \"sessions\" trips everyone up at first.",
+    steps:[
+      "Reports → Acquisition: where traffic comes from.",
+      "Reports → Engagement: what people did once they arrived.",
+      "Conversions live as \"key events\" — check these are configured per client.",
+      "Use the Explore tab to build custom reports when standard ones aren't enough.",
+      "Link GA4 to Google Ads and Search Console so the data talks to each other."
+    ],
+    connects:['Google Tag Manager','Google Ads','Google Search Console','Looker Studio'],
+    jargon:[
+      {t:'Event',d:'anything a user does — a click, scroll, purchase.'},
+      {t:'Key event',d:'GA4\'s name for a conversion that matters (a lead, a sale).'},
+      {t:'Session',d:'one visit; a user can have many sessions.'}
+    ],
+    note:"Add: which clients you report on monthly, and any custom key events / audiences you built that shouldn't be deleted."
+  },
+  {
+    g:'data', name:'Google Search Console', tag:'The data', icon:'🔎', level:'Core skill · used weekly',
+    what:"Shows how the website appears in Google's free (organic) search results: what people searched, which pages showed up, clicks and average position.",
+    use:"SEO reporting, finding which keywords bring traffic, and spotting indexing or technical problems Google sees.",
+    watch:"It only covers organic Google search — not ads, not other channels. Data runs about 2 days behind.",
+    steps:[
+      "Performance report = queries, clicks, impressions, position. Your main SEO reporting screen.",
+      "Pages / Indexing = what Google has indexed and any errors.",
+      "Use URL Inspection to check or re-index a single page.",
+      "Submit the sitemap here so Google knows the site's structure."
+    ],
+    connects:['GA4 (Google Analytics 4)','Looker Studio','Ahrefs','SEMrush'],
+    jargon:[
+      {t:'Impression',d:'your page showed up in search results once.'},
+      {t:'Position',d:'your average ranking spot for a search term.'},
+      {t:'Indexing',d:'whether Google has added your page to its search.'}
+    ],
+    note:"Add: which clients are verified here and who has owner access (needed to add new users)."
+  },
+  {
+    g:'paid', name:'Google Ads', tag:'Paid ads', icon:'🎯', level:'Core skill · used daily',
+    what:"Where you run and manage paid search ads — the sponsored results at the top of Google.",
+    use:"Driving paid traffic, leads and sales; managing budgets, keywords and ad copy.",
+    watch:"Spend adds up fast. Always check the linked GA4 to see if clicks actually convert. Match types and negative keywords make or break performance.",
+    steps:[
+      "Structure: Account → Campaigns → Ad groups → Keywords + Ads.",
+      "Check the Search Terms report often and add negative keywords for irrelevant searches.",
+      "Conversion tracking comes from GTM / imported GA4 conversions — confirm it's working.",
+      "Link with GA4 (see the big tip) so you see on-site behaviour, not just clicks.",
+      "For big or bulk changes, use Google Ads Editor instead of the web interface."
+    ],
+    connects:['GA4 (Google Analytics 4)','Google Ads Editor','Google Merchant Centre','Google Tag Manager','Looker Studio'],
+    jargon:[
+      {t:'Match type',d:'how loosely a keyword can match a search (broad/phrase/exact).'},
+      {t:'Negative keyword',d:'a word you block so your ad won\'t show for it.'},
+      {t:'CPC',d:'cost per click — what you pay each time someone clicks.'}
+    ],
+    note:"Add: live campaigns per client, monthly budgets, and anything mid-flight that shouldn't be paused."
+  },
+  {
+    g:'paid', name:'Google Ads Editor', tag:'Paid ads', icon:'🛠️', level:'Intermediate · used for big builds',
+    what:"A free desktop app for making lots of Google Ads changes at once, offline, then pushing them live.",
+    use:"Bulk work: building campaigns, changing bids across many ad groups, copying campaigns between accounts.",
+    watch:"Always \"Get latest changes\" before you start and \"Post\" when you're done, or you'll overwrite someone's work or lose yours.",
+    steps:[
+      "Open the app and download the account you want.",
+      "Make your changes offline — far faster than the web for bulk edits.",
+      "Use find-and-replace and copy/paste across campaigns to save hours.",
+      "Review everything, then click Post to push it live."
+    ],
+    connects:['Google Ads'],
+    jargon:[
+      {t:'Post',d:'push your offline changes up to the live account.'},
+      {t:'Get changes',d:'pull the latest live account down before editing.'}
+    ],
+    note:"Add: which accounts are loaded in the editor on this machine, if any."
+  },
+  {
+    g:'social', name:'Meta (Facebook & Instagram Ads)', tag:'Social', icon:'📱', level:'Core skill · used daily',
+    what:"Paid social ads on Facebook and Instagram, managed in Meta Business Suite / Ads Manager.",
+    use:"Paid social campaigns, audience targeting, and retargeting people who already visited the site.",
+    watch:"Needs the Meta Pixel installed (via GTM) to track and retarget. Apple's privacy changes mean tracking is less complete than it used to be.",
+    steps:[
+      "Business Manager holds the accounts, pages and pixels.",
+      "Ads Manager structure: Campaign → Ad set (audience + budget) → Ads (creative).",
+      "Build Audiences for retargeting (past visitors) and lookalikes (similar new people).",
+      "Check the Pixel is firing before relying on the numbers."
+    ],
+    connects:['Google Tag Manager','Canva','Looker Studio'],
+    jargon:[
+      {t:'Pixel',d:'Meta\'s tracking code on the site, added via GTM.'},
+      {t:'Lookalike',d:'a new audience similar to your best customers.'},
+      {t:'Retargeting',d:'showing ads to people who already visited.'}
+    ],
+    note:"Add: which client pages / ad accounts you manage and who the admin is on Business Manager."
+  },
+  {
+    g:'paid', name:'SpeedPPC', tag:'Paid ads', icon:'⚡', level:'Intermediate · used for campaign builds',
+    what:"A tool that helps build large, keyword-targeted PPC campaigns and matching landing pages quickly.",
+    use:"Spinning up big campaign structures and dynamic landing pages much faster than doing it by hand.",
+    watch:"It generates a lot in one go, so always review before pushing anything live.",
+    steps:[
+      "Set up the keyword and campaign structure inside SpeedPPC.",
+      "Generate the campaign and/or dynamic landing pages.",
+      "Review carefully, then export / push into Google Ads."
+    ],
+    connects:['Google Ads'],
+    jargon:[
+      {t:'Dynamic landing page',d:'a page that auto-swaps text to match the search.'},
+      {t:'Ad group theme',d:'a tight cluster of related keywords + one ad set.'}
+    ],
+    note:"Add: how Top Click specifically uses SpeedPPC and for which clients — this one needs your real workflow."
+  },
+  {
+    g:'paid', name:'Google Merchant Centre', tag:'Paid ads', icon:'🛒', level:'Intermediate · e-commerce clients',
+    what:"Where product information (the \"feed\") lives so products can show in Google Shopping ads.",
+    use:"E-commerce clients running Shopping campaigns — prices, images and stock feed straight into Google Ads.",
+    watch:"Product disapprovals are common (missing data or policy). The feed must stay accurate or the ads simply stop showing.",
+    steps:[
+      "It connects to Google Ads to power Shopping and Performance Max campaigns.",
+      "Check Products → Diagnostics regularly for disapprovals and fix the cause.",
+      "The feed can be manual, a Google Sheet, or pulled automatically from the website."
+    ],
+    connects:['Google Ads'],
+    jargon:[
+      {t:'Feed',d:'the file/list of all products and their details.'},
+      {t:'Disapproval',d:'Google rejecting a product so it can\'t advertise.'},
+      {t:'Performance Max',d:'a campaign type that uses the feed across all Google.'}
+    ],
+    note:"Add: which e-commerce clients use this and how each feed is set up (sheet, auto, etc.)."
+  },
+  {
+    g:'seo', name:'Ahrefs', tag:'SEO tools', icon:'🔗', level:'Core skill · used weekly',
+    what:"An SEO tool best known for backlink data and keyword research.",
+    use:"Checking who links to a site, finding keyword opportunities, and seeing what competitors rank for.",
+    watch:"Huge toolset, easy to get lost. Some reports use monthly credits, so don't burn them on idle browsing.",
+    steps:[
+      "Site Explorer: paste any domain to see its backlinks and traffic.",
+      "Keywords Explorer: research keywords and how hard they are to rank for.",
+      "Site Audit: scan a site for SEO issues.",
+      "Content Gap: find keywords competitors rank for that we don't."
+    ],
+    connects:['Google Search Console','SEMrush','Screaming Frog'],
+    jargon:[
+      {t:'Backlink',d:'another site linking to yours — a vote of trust.'},
+      {t:'Domain Rating',d:'Ahrefs\' 0–100 score of a site\'s link strength.'},
+      {t:'Keyword difficulty',d:'how hard it is to rank on page one.'}
+    ],
+    note:"Add: the team login, and whether we prefer Ahrefs or SEMrush for which job (avoid double work)."
+  },
+  {
+    g:'seo', name:'SEMrush', tag:'SEO tools', icon:'📈', level:'Core skill · used weekly',
+    what:"An all-rounder SEO and competitor-research tool. Overlaps a lot with Ahrefs.",
+    use:"Keyword research, rank tracking, competitor analysis and site audits.",
+    watch:"Big overlap with Ahrefs — know which tool the team prefers for what, so two people aren't doing the same job twice.",
+    steps:[
+      "Domain Overview: a quick health snapshot of any site.",
+      "Keyword Magic Tool: deep keyword research.",
+      "Position Tracking: track how client keywords rank over time.",
+      "Site Audit: technical and on-page SEO issues."
+    ],
+    connects:['Google Search Console','Ahrefs','Screaming Frog'],
+    jargon:[
+      {t:'SERP',d:'search engine results page — what Google shows for a query.'},
+      {t:'Position tracking',d:'watching your rankings move over time.'},
+      {t:'Authority Score',d:'SEMrush\'s version of a site-strength score.'}
+    ],
+    note:"Add: the team login, and which clients have Position Tracking set up here."
+  },
+  {
+    g:'seo', name:'Screaming Frog', tag:'SEO tools', icon:'🐸', level:'Intermediate · used for audits',
+    what:"A desktop crawler that scans a whole website the way Google would, to find technical SEO problems.",
+    use:"Technical audits: broken links, missing or duplicate titles and meta descriptions, redirect chains, status codes.",
+    watch:"Desktop app with a free limit of 500 URLs, then it's paid. Big sites take time and a lot of memory.",
+    steps:[
+      "Paste the site URL and start the crawl.",
+      "Review the tabs: Response Codes (errors), Page Titles, Meta Descriptions, H1s.",
+      "Sort and filter to find the problems, then export to share or fix."
+    ],
+    connects:['Ahrefs','SEMrush'],
+    jargon:[
+      {t:'Crawl',d:'visiting every page of a site automatically.'},
+      {t:'404',d:'a \"page not found\" error.'},
+      {t:'Redirect chain',d:'a page pointing to a page pointing to another — slow and messy.'}
+    ],
+    note:"Add: whether we have the paid licence on this machine and where the key is."
+  },
+  {
+    g:'creative', name:'Canva', tag:'Creative', icon:'🎨', level:'Beginner-friendly · used daily',
+    what:"An easy drag-and-drop design tool for graphics — social posts, ad creative, presentations.",
+    use:"Making ad creative and social content without needing a full-time designer.",
+    watch:"Use the client's Brand Kit so colours and fonts are correct. Work in the Top Click team account so designs are saved and shared, not stuck on a personal login.",
+    steps:[
+      "Start from a template or a set size for the platform you're posting to.",
+      "Apply the client's Brand Kit (colours, fonts, logos).",
+      "Use \"Resize\" to adapt one design to multiple platforms.",
+      "Export as PNG/JPG for images, PDF for print, MP4 for video."
+    ],
+    connects:['Meta (Facebook & Instagram Ads)','Google Ads'],
+    jargon:[
+      {t:'Brand Kit',d:'saved client colours, fonts and logos.'},
+      {t:'Template',d:'a ready-made design you edit instead of starting blank.'}
+    ],
+    note:"Add: the team account login and where finished client assets are stored."
+  },
+  {
+    g:'report', name:'Looker Studio', tag:'Reporting', icon:'📋', level:'Core skill · monthly reporting',
+    what:"A free dashboard tool that pulls data from GA4, Google Ads, Search Console and more into one visual report.",
+    use:"Monthly client reports — one clean dashboard instead of logging into five separate tools.",
+    watch:"It only shows data from sources it's connected to. If a connection breaks or someone's access is removed, the report shows errors. This is where everything comes together, so guard it.",
+    steps:[
+      "Each report is built on \"data sources\" — connect GA4, Ads, Search Console etc.",
+      "Build charts and tables on top of those sources.",
+      "Use a saved template per client to stay consistent.",
+      "Share with the client via a link with view access."
+    ],
+    connects:['GA4 (Google Analytics 4)','Google Ads','Google Search Console','Meta (Facebook & Instagram Ads)'],
+    jargon:[
+      {t:'Data source',d:'a tool Looker is plugged into (e.g. GA4).'},
+      {t:'Connector',d:'the bridge that pulls data from a source.'},
+      {t:'Blend',d:'combining two sources into one chart.'}
+    ],
+    note:"Add: the list of client dashboards, the link to each, and who owns / shares them."
+  },
+];
+
+function accentVars(key){
+  const c = GROUPS.find(g=>g.key===key).colour;
+  const bg = c.replace('var(--','').replace(')','');
+  const map={track:'rgba(91,140,255,.16)',data:'rgba(45,212,167,.16)',paid:'rgba(255,181,71,.16)',
+    seo:'rgba(179,136,255,.16)',social:'rgba(56,189,248,.16)',creative:'rgba(255,122,162,.16)',report:'rgba(70,194,242,.16)'};
+  return `--accent:${c}; --accentBg:${map[key]};`;
+}
+
+/* ===== skit scripts — the little guy acting each one out ===== */
+const SKITS={
+  'Google Tag Manager':[{e:'🖱️',t:'A visitor clicks "Submit" on a form.'},{e:'🏷️',t:'A GTM tag spots it and fires.'},{e:'📤',t:'It quietly sends that event to GA4.'},{e:'✅',t:'You hit Submit in GTM to make it live.'}],
+  'GA4 (Google Analytics 4)':[{e:'👥',t:'100 people visit the website.'},{e:'📊',t:'GA4 records what each one does.'},{e:'✍️',t:'5 fill in the contact form.'},{e:'🎯',t:'That counts as a conversion (key event).'}],
+  'Google Search Console':[{e:'⌨️',t:'Someone Googles "best coffee Joburg".'},{e:'🔎',t:"The client's page shows up at #4."},{e:'👆',t:'They click through to the site.'},{e:'📈',t:'Search Console logs the click & position.'}],
+  'Google Ads':[{e:'⌨️',t:'Someone searches "emergency plumber".'},{e:'🥇',t:'Your paid ad appears right at the top.'},{e:'💸',t:'They click — the client pays a small fee.'},{e:'📞',t:"They call — that's a lead."}],
+  'Google Ads Editor':[{e:'⬇️',t:'You download the whole account.'},{e:'🛠️',t:'Edit 200 ads offline in minutes.'},{e:'🔁',t:'Find-and-replace across everything.'},{e:'⬆️',t:'Hit Post to push it all live.'}],
+  'Meta (Facebook & Instagram Ads)':[{e:'🎨',t:'You design an ad in Canva.'},{e:'📱',t:'It runs on Facebook & Instagram.'},{e:'👀',t:'The Pixel sees who visited the site.'},{e:'🔁',t:'You retarget them with another ad.'}],
+  'SpeedPPC':[{e:'🌱',t:'You feed in a list of seed keywords.'},{e:'⚡',t:'It builds hundreds of tight ad groups.'},{e:'📄',t:'Plus landing pages matching each search.'},{e:'🚀',t:'You review, then push to Google Ads.'}],
+  'Google Merchant Centre':[{e:'📦',t:'Your product feed gets uploaded.'},{e:'🔗',t:'It links to Google Ads.'},{e:'🛒',t:'Products show in Shopping results.'},{e:'⚠️',t:'Watch for disapprovals — fix & resubmit.'}],
+  'Ahrefs':[{e:'🔗',t:"You check who links to a competitor."},{e:'🔑',t:'You find the keywords they rank for.'},{e:'📝',t:'You spot gaps the client can win.'},{e:'📈',t:'You build a plan to outrank them.'}],
+  'SEMrush':[{e:'🔑',t:'You research keywords to target.'},{e:'🏁',t:'You track where the client ranks.'},{e:'🕵️',t:"You study competitors' strategy."},{e:'🩺',t:'You audit the site for issues.'}],
+  'Screaming Frog':[{e:'🐸',t:'The frog crawls every page of the site.'},{e:'🔍',t:'It finds broken links & missing titles.'},{e:'📋',t:'You get a tidy list of problems.'},{e:'🔧',t:'The team fixes them — SEO improves.'}],
+  'Canva':[{e:'📐',t:'Pick the right size for the platform.'},{e:'🎨',t:"Drop in the client's brand colours."},{e:'✨',t:'Make it sharp — no designer needed.'},{e:'📤',t:"Export and it's ready to post."}],
+  'Looker Studio':[{e:'🔌',t:'Plug in GA4, Ads & Search Console.'},{e:'📊',t:'Build charts from all of them.'},{e:'🖥️',t:'One clean dashboard, not five logins.'},{e:'📧',t:'Share the link with the client.'}],
+};
+/* ===== deeper per-tool detail: real example, daily tasks, pro tips ===== */
+const DETAIL={
+  'Google Tag Manager':{
+    example:"A client wants to know how many people click their \"WhatsApp us\" button. You make a trigger for that click and a GA4 event tag — now every click lands in GA4 as a conversion, no developer needed.",
+    tasks:["Set up conversion tracking for form fills and button clicks","Install the Meta Pixel and Google Ads tags","Use Preview mode to debug why a tag isn't firing","Publish changes once you've tested them"],
+    tips:["Name tags clearly: \"GA4 - Form Submit\" beats \"Tag 1\"","Always Preview before you publish — it saves hours of head-scratching","Every publish creates a version you can roll back to"]
+  },
+  'GA4 (Google Analytics 4)':{
+    example:"Client asks \"where did last month's leads come from?\" You open Acquisition, see 60% organic, 30% Google Ads, 10% Meta — and you've answered it in 30 seconds.",
+    tasks:["Pull monthly traffic and conversion numbers for reports","Compare channels to see what's actually working","Set up key events for new clients","Build a custom report in Explore for a specific question"],
+    tips:["Turn on the date comparison to show growth vs last period","\"Engaged sessions\" is the honest version of \"visits\"","Filter out your own office/internal traffic so it doesn't skew data"]
+  },
+  'Google Search Console':{
+    example:"A page suddenly loses traffic. You check Performance, see its average position slipped from 3 to 9, and flag it to the SEO team to refresh before it drops further.",
+    tasks:["Find which keywords bring organic traffic","Spot pages that are losing rankings","Submit new or updated pages for indexing","Check for crawl and indexing errors"],
+    tips:["Filter to positions 5–15 to find \"almost there\" keywords worth a push","Compare 3 months to spot real trends, not daily noise","Export straight into client reports"]
+  },
+  'Google Ads':{
+    example:"A plumber spends R10k/month. You check Search Terms and find they're paying for \"plumbing jobs\" (people wanting employment, not a plumber). You add it as a negative and instantly stop wasting budget.",
+    tasks:["Check spend vs conversions daily","Add negative keywords from the Search Terms report","Write and test new ad copy","Adjust budgets and bids based on results"],
+    tips:["The Search Terms report is where you find wasted spend — check it often","Pause rather than delete, so you keep the history","More headlines = more for Google to test = better results"]
+  },
+  'Google Ads Editor':{
+    example:"A client rebrands and the phone number changes in 180 ads. In the web interface that's a whole day; in Editor it's one find-and-replace, done in two minutes.",
+    tasks:["Build a whole campaign offline, then upload it","Bulk-edit bids, budgets or copy across many ad groups","Copy a winning campaign into a new account","Keep working even when the wifi's down"],
+    tips:["Get latest changes FIRST, every single time","Ctrl+Z works offline — experiment freely before you Post","Use it for anything touching more than ~10 items"]
+  },
+  'Meta (Facebook & Instagram Ads)':{
+    example:"You run an ad to a cold audience, then build a \"website visitors, last 30 days\" audience and retarget them with a discount. The second ad converts far better — they already know the brand.",
+    tasks:["Build and launch Facebook/Instagram campaigns","Create retargeting and lookalike audiences","Swap in fresh creative when an ad gets tired","Check the Pixel is firing on the site"],
+    tips:["Refresh creative every few weeks — people scroll past stale ads","Lookalikes built off your best customers beat cold targeting","Watch frequency; too high means you're annoying people"]
+  },
+  'SpeedPPC':{
+    example:"A client has 200 services across 50 suburbs. Building that by hand is thousands of ad groups. SpeedPPC spins them all up from a keyword spreadsheet in an afternoon.",
+    tasks:["Build large, granular campaigns from a keyword list","Generate dynamic landing pages that match each search","Export the finished structure into Google Ads"],
+    tips:["Garbage in, garbage out — clean your seed keyword list first","Always review everything before pushing it live","Match tight ad groups to matching landing pages for a better Quality Score"]
+  },
+  'Google Merchant Centre':{
+    example:"A jewellery client's bestseller stops showing in Shopping. You check Diagnostics, see it was disapproved for a missing GTIN, fix the feed, and it's back live the next day.",
+    tasks:["Keep the product feed accurate and approved","Fix disapprovals in Diagnostics","Connect the feed to Shopping / Performance Max campaigns","Update prices and stock levels"],
+    tips:["Disapprovals are normal — check Diagnostics weekly","Strong titles and images mean better Shopping performance","An auto-feed pulled from the site beats manual updates"]
+  },
+  'Ahrefs':{
+    example:"A client wants to rank for \"wedding photographer Cape Town\". You open the top competitor in Site Explorer, see exactly who links to them, and build a plan to earn similar links.",
+    tasks:["Research keywords and how hard they are to rank for","Audit a site's or a competitor's backlinks","Find content gaps versus competitors","Run a site audit for SEO issues"],
+    tips:["Don't waste credits browsing — know what you're looking for first","Content Gap is the fastest way to find quick wins","Filter keywords by difficulty so targets stay realistic"]
+  },
+  'SEMrush':{
+    example:"Monthly check: you open Position Tracking, see the client moved from page 2 to page 1 for three key terms, and that's a clear win to put straight in the report.",
+    tasks:["Track client keyword rankings over time","Research keywords with the Keyword Magic Tool","Analyse what competitors rank for","Run site audits"],
+    tips:["Know whether the team uses SEMrush or Ahrefs for each job — don't double up","Position Tracking is your monthly reporting goldmine","Set alerts for big ranking drops so nothing sneaks up on you"]
+  },
+  'Screaming Frog':{
+    example:"Before a client pitch you crawl their site, find 40 broken links and 12 pages with no title tag, and walk in with a concrete list of fixes. Instant credibility.",
+    tasks:["Crawl a site for technical SEO issues","Find broken links, redirects and error pages","Spot missing or duplicate titles and meta descriptions","Export findings for the dev / SEO team"],
+    tips:["Free version caps at 500 URLs — fine for small sites","Sort by status code to find errors fast","Perfect for a quick technical audit before a pitch"]
+  },
+  'Canva':{
+    example:"A client needs the same promo as a Facebook post, an Instagram story and a Google banner. You make it once, hit Resize, and have all three sizes in minutes.",
+    tasks:["Create social posts and ad creative","Resize one design for multiple platforms","Build simple client presentations","Keep everything on-brand with Brand Kits"],
+    tips:["Set up a Brand Kit per client so colours and fonts are one click","Use Resize instead of remaking each size by hand","Save finished assets to the shared team folder, not your own login"]
+  },
+  'Looker Studio':{
+    example:"Instead of screenshotting five tools every month, the client gets one live link that always shows their latest traffic, ad spend and leads. They love it, and you save hours.",
+    tasks:["Build monthly client dashboards","Connect GA4, Ads and Search Console as data sources","Duplicate a template for a new client","Fix broken data-source connections"],
+    tips:["Build one solid template and reuse it for every client","If a chart shows an error, check the data-source access first","Share with \"view\" access, never edit"]
+  },
+};
+
+/* ===== advanced (level 3) content per tool ===== */
+const ADV={
+  'Google Tag Manager':["Push custom events to the dataLayer instead of relying on auto-event variables.","Move to server-side tagging to improve data accuracy and page speed.","Use lookup tables and regex variables to handle many cases in one tag.","Version every publish with a clear note so rollbacks are painless."],
+  'GA4 (Google Analytics 4)':["Build custom funnels and path explorations in Explore to find drop-off points.","Create behaviour-based audiences and export them to Google Ads for retargeting.","Use the BigQuery export for raw, unsampled analysis on big accounts.","Set up custom dimensions via GTM for client-specific reporting."],
+  'Google Search Console':["Use the Looker Studio connector or API for deeper, longer-range data.","Target \"striking distance\" queries (positions 8–20) for the fastest wins.","Watch Core Web Vitals and the Crawl Stats report for technical health.","Use regex filters in Performance to split branded vs non-branded traffic."],
+  'Google Ads':["Move to tCPA / tROAS bidding once you have enough conversion data.","Layer audience signals (in-market, remarketing) onto search campaigns.","Choose tight ad groups vs Performance Max deliberately, per goal.","Use scripts and automated rules to flag budget pacing and anomalies."],
+  'Google Ads Editor':["Build campaigns in a spreadsheet, then paste straight into Editor.","Use Replace text and Append text across thousands of items at once.","Draft and review big structural changes offline before a single Post.","Export account snapshots as backups before major edits."],
+  'Meta (Facebook & Instagram Ads)':["Use Advantage+ and broad targeting, and let the algorithm find buyers.","Build a funnel: cold → engaged → website visitor → purchase.","Set up the Conversions API (server-side) to recover post-iOS tracking.","Test creative systematically — it's the biggest lever on Meta now."],
+  'SpeedPPC':["Use cross-product keyword generation for huge long-tail coverage.","Pair each ad group with a dynamic landing page for top Quality Score.","Build a clean negative-keyword framework before launch.","Template ad copy with dynamic insertion tied to the seed keyword."],
+  'Google Merchant Centre':["Front-load product titles with key attributes (brand, type, size, colour).","Use supplemental feeds to enrich data without touching the main feed.","Segment products with custom labels for bid control in Shopping.","Track price competitiveness with benchmark and bidding reports."],
+  'Ahrefs':["Use Content Gap + Top Pages to reverse-engineer a competitor's strategy.","Filter backlinks by DR and traffic to prioritise outreach.","Track keyword movements and tie them to content updates.","Use \"Best by links\" to find link-building opportunities."],
+  'SEMrush':["Use the Keyword Gap tool to find terms competitors rank for and you don't.","Build topic clusters with Topic Research and Keyword Manager.","Automate position-tracking reports and set anomaly alerts.","Use the Backlink Gap to find fresh link prospects."],
+  'Screaming Frog':["Connect the GA4 and Search Console APIs to crawl with traffic data attached.","Use custom extraction (XPath) to scrape on-page elements at scale.","Use list mode to audit a specific set of URLs, e.g. during a migration.","Schedule recurring crawls and compare to catch regressions."],
+  'Canva':["Build and lock a Brand Kit so the whole team stays on-brand.","Use Magic Resize and Bulk Create to scale one design across formats.","Set up reusable templates per client for fast, consistent output.","Use team folders so nothing important lives on a personal login."],
+  'Looker Studio':["Blend multiple data sources into one chart for cross-channel views.","Build calculated fields (blended CPA, ROAS) clients actually care about.","Add parameters and controls so clients can filter the report themselves.","Template once, then swap data sources to spin up new client reports."],
+};
+
+let skitTimer=null, skitFrames=[], skitIdx=0;
+function playSkit(name){
+  clearInterval(skitTimer);
+  skitFrames=SKITS[name]||[];
+  const stage=document.getElementById('stage');
+  if(!skitFrames.length){ stage.style.display='none'; return; }
+  stage.style.display='block';
+  skitIdx=0; renderFrame();
+  skitTimer=setInterval(()=>{ skitIdx=(skitIdx+1)%skitFrames.length; renderFrame(); },2600);
+}
+function renderFrame(){
+  const f=skitFrames[skitIdx];
+  const p=document.getElementById('sProp');
+  p.textContent=f.e; p.style.animation='none'; void p.offsetWidth; p.style.animation='popin .45s ease';
+  document.getElementById('sCap').textContent=f.t;
+  document.getElementById('sDots').innerHTML=skitFrames.map((_,i)=>`<i class="${i===skitIdx?'on':''}"></i>`).join('');
+}
+function replaySkit(){ skitIdx=0; renderFrame(); clearInterval(skitTimer);
+  skitTimer=setInterval(()=>{ skitIdx=(skitIdx+1)%skitFrames.length; renderFrame(); },2600); }
+function stopSkit(){ clearInterval(skitTimer); }
+
+/* ===== progress tracking (mark as learnt) ===== */
+let learnt=[];
+try{ learnt=JSON.parse(localStorage.getItem('tc_learnt')||'[]'); }catch(e){ learnt=[]; }
+function isLearnt(n){ return learnt.includes(n); }
+function toggleLearnt(n){
+  if(!n) return;
+  if(isLearnt(n)) learnt=learnt.filter(x=>x!==n); else learnt.push(n);
+  try{ localStorage.setItem('tc_learnt',JSON.stringify(learnt)); }catch(e){}
+  refreshCards(); refreshProgress(); refreshModalBtn(n);
+}
+function refreshCards(){ document.querySelectorAll('.tcard').forEach(c=>c.classList.toggle('learnt',isLearnt(c.dataset.name))); }
+function catCount(key){ const items=TOOLS.filter(t=>t.g===key); return {done:items.filter(t=>isLearnt(t.name)).length, total:items.length}; }
+function refreshProgress(){
+  const total=TOOLS.length, done=learnt.filter(n=>TOOLS.some(t=>t.name===n)).length, pct=Math.round(done/total*100);
+  const f=document.getElementById('pfill'); if(f) f.style.width=pct+'%';
+  // headline + milestone message
+  const tx=document.getElementById('ptext');
+  if(tx){
+    if(done>=total) tx.innerHTML=`🎉 <b>All ${total} tools learnt!</b> You're ready to go.`;
+    else if(done===0) tx.innerHTML=`Tick off each tool as you learn it. <b>0 of ${total}</b> so far, let's start. 👇`;
+    else{ let m=''; if(pct>=75)m=' Almost there! 🔥'; else if(pct>=50)m=' Halfway! 💪'; else if(pct>=25)m=' Nice start! 👏';
+      tx.innerHTML=`You've learnt <b>${done} of ${total}</b> tools <span style="color:var(--faint)">(${pct}%)</span>.${m}`; }
+  }
+  // per-category breakdown
+  const pc=document.getElementById('pcats');
+  if(pc) pc.innerHTML=GROUPS.map(gr=>{ const c=catCount(gr.key); const full=c.done===c.total;
+    return `<button class="pcat${full?' full':''}" onclick="document.getElementById('search').value='';showTab('${gr.key}')">
+      <span class="cdot" style="background:${gr.colour}"></span>${gr.name.split(' — ')[0]} <b>${full?'✓ ':''}${c.done}/${c.total}</b></button>`; }).join('');
+  // counts on the tabs
+  document.querySelectorAll('.tcount').forEach(s=>{ const c=catCount(s.dataset.cat); s.textContent = c.done>=c.total ? ' ✓' : ` ${c.done}/${c.total}`; });
+}
+function resetProgress(){
+  if(!confirm('Clear all your learnt ticks and start over?')) return;
+  learnt=[]; try{ localStorage.setItem('tc_learnt','[]'); }catch(e){}
+  refreshCards(); refreshProgress(); refreshModalBtn(curTool);
+}
+function refreshModalBtn(n){
+  const b=document.getElementById('mLearnBtn'); if(!b||curTool!==n) return;
+  const on=isLearnt(n);
+  b.textContent = on ? 'Learnt ✓  (tap to undo)' : 'Mark as learnt ✓';
+  b.style.background = on ? 'rgba(45,212,167,.22)' : 'linear-gradient(120deg,#2dd4a7,#46c2f2)';
+  b.style.color = on ? '#2dd4a7' : '#08101f';
+}
+
+/* render map groups + category tabs */
+const groupsEl = document.getElementById('groups');
+const tabsEl = document.getElementById('tooltabs');
+let activeTab = GROUPS[0].key;
+GROUPS.forEach((gr,gi)=>{
+  // tab button
+  const tab=document.createElement('button');
+  tab.dataset.tab=gr.key;
+  tab.innerHTML=`<span class="dot" style="background:${gr.colour}"></span>${gr.name.split(' — ')[0]}<span class="tcount" data-cat="${gr.key}"></span>`;
+  tab.onclick=()=>{ document.getElementById('search').value=''; showTab(gr.key); };
+  tabsEl.appendChild(tab);
+  // tool section
+  const items = TOOLS.filter(t=>t.g===gr.key);
+  const sec = document.createElement('div');
+  sec.className='group'; sec.dataset.group=gr.key;
+  if(gi>0) sec.style.display='none';
+  sec.innerHTML = `<h3><span class="dot" style="color:${gr.colour};background:${gr.colour}"></span>${gr.name}<span class="bar"></span></h3>`;
+  const cards = document.createElement('div'); cards.className='cards';
+  items.forEach(t=>{
+    const idx = TOOLS.indexOf(t);
+    const c = document.createElement('div');
+    c.className='tcard'; c.style.cssText=accentVars(gr.key); c.dataset.name=t.name;
+    c.dataset.search = (t.name+' '+t.what+' '+t.use+' '+t.tag).toLowerCase();
+    c.innerHTML = `<div class="lrnbadge">✓</div><div class="icon">${t.icon}</div>
+      <h4>${t.name}</h4><p class="one">${t.what}</p>
+      <div class="meta"><span class="pill">${t.level.split('·')[0].trim()}</span><span class="open">Learn more →</span></div>`;
+    c.onclick = ()=>openModal(idx);
+    cards.appendChild(c);
+  });
+  sec.appendChild(cards); groupsEl.appendChild(sec);
+});
+function colourOf(key){ return GROUPS.find(g=>g.key===key).colour; }
+function showTab(key){
+  activeTab=key;
+  document.querySelectorAll('#groups .tcard').forEach(c=>c.style.display='');
+  document.querySelectorAll('#groups .group').forEach(s=>{ s.style.display=(s.dataset.group===key)?'':'none'; });
+  document.querySelectorAll('#tooltabs button').forEach(b=>{
+    const on=b.dataset.tab===key;
+    b.classList.toggle('on',on);
+    b.style.background = on ? colourOf(key) : '';
+  });
+  document.getElementById('noresults').style.display='none';
+}
+showTab(activeTab);
+refreshCards(); refreshProgress();
+
+/* render document view */
+const docList = document.getElementById('docList');
+GROUPS.forEach(gr=>{
+  const items = TOOLS.filter(t=>t.g===gr.key);
+  const h=document.createElement('h3');
+  h.style.cssText='margin:28px 0 4px;color:var(--soft);text-transform:uppercase;letter-spacing:1px;font-size:14px;';
+  h.textContent=gr.name; docList.appendChild(h);
+  items.forEach(t=>{
+    const dt=DETAIL[t.name]||{};
+    const d=document.createElement('div'); d.className='docTool';
+    d.innerHTML=`<div class="tag" style="color:${gr.colour}">${t.icon} ${t.tag} · ${t.level}</div>
+      <h4>${t.name}</h4>
+      <div class="row"><div class="lbl">What it is</div><div class="val">${t.what}</div></div>
+      <div class="row"><div class="lbl">What we use it for</div><div class="val">${t.use}</div></div>
+      <div class="row"><div class="lbl">Watch out for</div><div class="val">${t.watch}</div></div>
+      <div class="row"><div class="lbl">How to actually use it</div><ol>${t.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+      ${dt.tasks?`<div class="row"><div class="lbl">What you'll actually do day to day</div><ul>${dt.tasks.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+      ${dt.example?`<div class="row"><div class="lbl">A real example</div><div class="val">${dt.example}</div></div>`:''}
+      ${ADV[t.name]?`<div class="row"><div class="lbl">Advanced techniques</div><ul>${ADV[t.name].map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+      <div class="row"><div class="lbl">Talks to</div><div class="val">${t.connects.join(' · ')}</div></div>
+      <div class="row"><div class="lbl">Jargon buster</div><div class="val">${t.jargon.map(j=>`<b>${j.t}</b> — ${j.d}`).join('<br>')}</div></div>`;
+    docList.appendChild(d);
+  });
+});
+
+/* modal */
+let curLevel=1, curTool=null;
+function setLevel(n){
+  curLevel=n;
+  [1,2,3].forEach(i=>{ document.getElementById('lvl'+i).style.display=(i===n)?'':'none'; });
+  document.querySelectorAll('#mLevels button').forEach(b=>b.classList.toggle('on', +b.dataset.lvl===n));
+}
+function openModal(i){
+  const t=TOOLS[i], gr=GROUPS.find(g=>g.key===t.g);
+  curTool=t.name;
+  document.getElementById('mBanner').style.cssText=accentVars(t.g)+'background:var(--accentBg);';
+  document.getElementById('mIcon').textContent=t.icon;
+  document.getElementById('mTag').textContent=t.tag;
+  document.getElementById('mTag').style.color=gr.colour;
+  document.getElementById('mName').textContent=t.name;
+  document.getElementById('mLvl').textContent=t.level;
+  document.getElementById('mWhat').textContent=t.what;
+  document.getElementById('mUse').textContent=t.use;
+  document.getElementById('mWatch').textContent=t.watch;
+  document.getElementById('mSteps').innerHTML=t.steps.map(s=>`<li>${s}</li>`).join('');
+  const d=DETAIL[t.name]||{};
+  document.getElementById('mTasksRow').style.display=d.tasks?'':'none';
+  document.getElementById('mTasks').innerHTML=(d.tasks||[]).map(x=>`<li>${x}</li>`).join('');
+  document.getElementById('mExampleRow').style.display=d.example?'':'none';
+  document.getElementById('mExample').textContent=d.example||'';
+  document.getElementById('mConnects').innerHTML=t.connects.map(c=>{
+    const j=TOOLS.findIndex(x=>x.name===c);
+    return `<span class="chip" onclick="openModal(${j})">${c}</span>`;
+  }).join('') || '<span style="color:var(--faint)">Works on its own.</span>';
+  document.getElementById('mJargon').innerHTML=t.jargon.map(j=>`<div><b>${j.t}</b> — ${j.d}</div>`).join('');
+  document.getElementById('mAdv').innerHTML=(ADV[t.name]||["More advanced tips coming soon."]).map(x=>`<li>${x}</li>`).join('');
+  setLevel(1);
+  refreshModalBtn(t.name);
+  document.getElementById('stage').style.cssText=accentVars(t.g)+'background:linear-gradient(180deg,var(--accentBg),rgba(255,255,255,.02));';
+  playSkit(t.name);
+  document.getElementById('scrim').classList.add('show');
+  document.querySelector('.modal').scrollTop=0;
+  buddyOnOpen(t.name);
+}
+function closeModal(){ document.getElementById('scrim').classList.remove('show'); stopSkit(); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape')closeModal(); });
+
+/* search */
+function filter(q){
+  q=q.trim().toLowerCase();
+  if(!q){ showTab(activeTab); return; }   // empty search -> back to active tab
+  // searching spans every category
+  document.querySelectorAll('#tooltabs button').forEach(b=>{ b.classList.remove('on'); b.style.background=''; });
+  let any=false;
+  document.querySelectorAll('#groups .group').forEach(sec=>{
+    let visible=0;
+    sec.querySelectorAll('.tcard').forEach(c=>{
+      const hit = c.dataset.search.includes(q);
+      c.style.display=hit?'':'none'; if(hit)visible++;
+    });
+    sec.style.display=visible?'':'none'; if(visible)any=true;
+  });
+  document.getElementById('noresults').style.display=any?'none':'block';
+}
+
+/* ===== the little work man ===== */
+const buddy=document.getElementById('buddy'), bubble=document.getElementById('bubble');
+const TIPS=[
+  "Hi! I'm your guide. Click any tool and I'll walk you through it. 👷",
+  "Lost? Use the search bar up top to jump to any tool. 🔍",
+  "Golden rule: link Google Ads and GA4. That's where the story is. 💡",
+  "Tag Manager changes aren't live until you hit Submit. Don't forget! 🏷️",
+  "Need the printable version? Hit 'Save as PDF' at the top. 📄",
+  "Each tool has a 'Show me everything' button for the deep stuff. 👀",
+  "Don't burn Ahrefs credits browsing for fun. 😉",
+];
+let tipI=0, talkTimer;
+function say(msg, hold=5000){
+  bubble.textContent=msg; buddy.classList.add('talk');
+  clearTimeout(talkTimer);
+  talkTimer=setTimeout(()=>buddy.classList.remove('talk'), hold);
+}
+function poke(){ tipI=(tipI+1)%TIPS.length; say(TIPS[tipI]); }
+function buddyOnOpen(name){ say(`Good pick — "${name}". Here's how it works. 👇`, 4500); }
+/* auto cycle tips gently */
+setTimeout(()=>say(TIPS[0]), 900);
+setInterval(()=>{ if(!document.getElementById('scrim').classList.contains('show')){ poke(); } }, 11000);
+
+/* ===== soft-launch chat: the guide messages you ===== */
+const CHAT={
+  start:{ msgs:["Hey there 👋 I'm the Top Click guide.","Want to learn how digital marketing actually works? No jargon, promise."],
+    choices:[{l:"Yes, teach me! 🙌",n:'what'},{l:"What even is it?",n:'oneline'},{l:"Show me the topic menu 📋",n:'menu'}] },
+  oneline:{ msgs:["In one line: we help businesses get found online and turn that attention into customers. 🎯","Want the slightly longer version?"],
+    choices:[{l:"Go on then",n:'whatwedo'},{l:"Show me the menu 📋",n:'menu'}] },
+  menu:{ msgs:["Here's everything I can walk you through. Pick anything — come back any time. 👇"],
+    choices:[
+      {l:"What does Top Click do?",n:'whatwedo'},
+      {l:"Paid Ads 💸",n:'paid'},
+      {l:"SEO 🌱",n:'seo'},
+      {l:"Social 📱",n:'social'},
+      {l:"Keywords 🔑",n:'keyword'},
+      {l:"Indexing — how Google finds pages 🗂️",n:'indexing'},
+      {l:"The money words: CTR, CPC, ROAS 💰",n:'metrics'},
+      {l:"What's a conversion? 🎯",n:'conversion'},
+      {l:"Quiz me! 🧠",n:'quiz1'},
+      {l:"Real situations 🎬",n:'scenarios'},
+      {l:"I'm done for now 🎉",n:'finish'}
+    ] },
+  whatwedo:{ msgs:["Top Click is a digital marketing agency.","Plain version: we help businesses get found online and turn that into leads and sales.","We do it four ways: SEO, paid ads, creative, and tracking/reporting.","Every tool in this app plugs into one of those four jobs."],
+    choices:[{l:"So what's Paid vs SEO?",n:'diff'},{l:"Back to menu 📋",n:'menu'}] },
+  what:{ msgs:["Cool. 🙌 There are three main pillars to getting a business seen:","1️⃣ Paid Ads 💸 — pay to show now","2️⃣ SEO 🌱 — earn it free over time","3️⃣ Social 📱 — build an audience on feeds","Which do you want to start with?"],
+    choices:[{l:"Paid Ads 💸",n:'paid'},{l:"SEO 🌱",n:'seo'},{l:"Social 📱",n:'social'}] },
+  diff:{ msgs:["Great question.","Paid = instant traffic, but you pay per click. Stop paying and it stops. ⚡","SEO = free traffic, but it takes months. It lasts much longer. 🌳","At Top Click we usually do both together."],
+    choices:[{l:"Tell me about Paid 💸",n:'paid'},{l:"Tell me about SEO 🌱",n:'seo'},{l:"Back to menu 📋",n:'menu'}] },
+  paid:{ msgs:["Paid Advertising 💸","You bid to show at the top of Google, and pay when someone clicks.","Main tools: Google Ads and Google Shopping, built fast with SpeedPPC.","The real skill is picking the right keywords and writing ads that convert."],
+    choices:[{l:"What's a keyword? 🔑",n:'keyword'},{l:"The money words 💰",n:'metrics'},{l:"Back to menu 📋",n:'menu'}] },
+  social:{ msgs:["Social media 📱","This is building an audience and staying front of mind on Facebook & Instagram.","Two halves: paid ads (Meta) and organic posts (regular free content).","We design the visuals in Canva, then put them in front of the right people with audiences and retargeting."],
+    choices:[{l:"What's retargeting?",n:'retarget'},{l:"The money words 💰",n:'metrics'},{l:"Back to menu 📋",n:'menu'}] },
+  retarget:{ msgs:["Retargeting = showing ads to people who already visited the site. 🔁","They already know the brand, so they're far more likely to come back and buy.","On Meta we build these audiences from past website visitors."],
+    choices:[{l:"Tell me about Social 📱",n:'social'},{l:"Back to menu 📋",n:'menu'}] },
+  seo:{ msgs:["SEO 🌱 (Search Engine Optimisation)","This is earning the free spots on Google — no paying per click.","We do it with great content, a healthy website, and other sites linking to yours.","Tools: Search Console, Ahrefs, SEMrush, Screaming Frog.","Slower, but it builds an asset that keeps working for years."],
+    choices:[{l:"What's a keyword? 🔑",n:'keyword'},{l:"How does Google find pages? 🗂️",n:'indexing'},{l:"Back to menu 📋",n:'menu'}] },
+  keyword:{ msgs:["A keyword is just what someone types into Google. 🔑","Like \"plumber near me\".","Our whole job starts by working out what a client's customers search for, then showing up for it — with ads or SEO.","There's a full lesson waiting in the Learn tab."],
+    choices:[{l:"Open the Learn tab 🎓",n:'learn'},{l:"Back to menu 📋",n:'menu'}] },
+  metrics:{ msgs:["The money words, made simple. 💰","CTR = click-through rate. Of everyone who saw the ad, how many clicked. Higher = more tempting ad.","CPC = cost per click. What you pay each time someone clicks.","CPA = cost per acquisition. What it costs to get one lead or sale.","ROAS = return on ad spend. R5 back for every R1 spent = 5x. This is the one clients care about most."],
+    choices:[{l:"What's a conversion?",n:'conversion'},{l:"Quiz me on these 🧠",n:'quiz1'},{l:"Back to menu 📋",n:'menu'}] },
+  conversion:{ msgs:["A conversion is the action you actually want someone to take. 🎯","A form filled in, a call made, a product bought.","Everything we do comes down to getting more conversions for less money."],
+    choices:[{l:"The money words 💰",n:'metrics'},{l:"Back to menu 📋",n:'menu'}] },
+  ga4chat:{ msgs:["GA4 (Google Analytics 4) is how we see what people do on a website. 📈","How many visit, where they came from, what they click, what they convert on.","It's the source of most of our numbers."],
+    choices:[{l:"What's a conversion?",n:'conversion'},{l:"Back to menu 📋",n:'menu'}] },
+  indexing:{ msgs:["Indexing — this is how a page even gets onto Google. 🗂️","Picture Google as a giant library. 📚","First, its bots crawl the web, following links and reading pages.","Then it files the worthwhile ones away in its index (the library shelves).","When someone searches, Google only shows pages that are in that index.","So if your page isn't indexed, it literally can't show up — no matter how good it is. 🙈","In Search Console you can see what's indexed, why some pages aren't, and click \"Request indexing\" to nudge Google."],
+    choices:[{l:"Why would a page NOT get indexed?",n:'noindex'},{l:"What's Search Console?",n:'scchat'},{l:"Back to menu 📋",n:'menu'}] },
+  noindex:{ msgs:["Common reasons a page isn't indexed: 🚫","• It's blocked — a \"noindex\" tag or robots.txt telling Google to stay out.","• It's too thin or a duplicate, so Google doesn't think it's worth filing.","• It has errors, or Google simply hasn't found it yet.","Search Console's Pages report lists the reason for each, so you know what to fix."],
+    choices:[{l:"How does indexing work again?",n:'indexing'},{l:"Back to menu 📋",n:'menu'}] },
+  scchat:{ msgs:["Google Search Console 🔎","It's a free Google tool that shows how a site appears in the free (organic) search results.","What people searched, which pages showed, clicks, and your ranking position.","It's also where we manage indexing — checking pages and requesting Google to crawl them."],
+    choices:[{l:"Tell me about indexing 🗂️",n:'indexing'},{l:"Back to menu 📋",n:'menu'}] },
+  quiz1:{ msgs:["Quick one. 🧠","You want traffic TODAY and you're happy to pay for each click. What do you use?"],
+    choices:[{l:"Paid Ads 💸",n:'quiz1r'},{l:"SEO 🌱",n:'quiz1w'}] },
+  quiz1r:{ msgs:["Exactly! ✅ Paid ads = instant traffic, pay per click."],
+    choices:[{l:"Next question ➡️",n:'quiz2'},{l:"Back to menu 📋",n:'menu'}] },
+  quiz1w:{ msgs:["Close, but not quite. ❌","SEO is free but slow. For traffic TODAY you'd pay for ads."],
+    choices:[{l:"Try the next one ➡️",n:'quiz2'},{l:"Back to menu 📋",n:'menu'}] },
+  quiz2:{ msgs:["What's a keyword?"],
+    choices:[{l:"What someone types into Google",n:'quiz2r'},{l:"A password for the account",n:'quiz2w'}] },
+  quiz2r:{ msgs:["Nailed it. ✅ A keyword is exactly what someone searches for.","You're getting this! 🎉"],
+    choices:[{l:"One more ➡️",n:'quiz3'},{l:"Back to menu 📋",n:'menu'}] },
+  quiz2w:{ msgs:["Ha, nope ❌ — that's a login.","A keyword is what someone types into Google to search."],
+    choices:[{l:"Try the last one ➡️",n:'quiz3'},{l:"Back to menu 📋",n:'menu'}] },
+  quiz3:{ msgs:["Last one. A ROAS of 4x means…"],
+    choices:[{l:"R4 back for every R1 spent",n:'quiz3r'},{l:"4% of people clicked",n:'quiz3w'}] },
+  quiz3r:{ msgs:["💯 Spot on. R4 back per R1 spent — a healthy return.","You officially know the basics. Go explore the map! 🚀"],
+    choices:[{l:"Back to menu 📋",n:'menu'},{l:"I'm done 🎉",n:'finish'}] },
+  quiz3w:{ msgs:["Not quite ❌ — that's CTR.","ROAS = return on ad spend. 4x = R4 back for every R1 spent."],
+    choices:[{l:"Back to menu 📋",n:'menu'},{l:"I'm done",n:'finish'}] },
+  scenarios:{ msgs:["Real situations you'll actually face on the job. 🎬","Pick one and let's see how you'd handle it:"],
+    choices:[{l:"Ads get clicks but no leads",n:'scA'},{l:"A page vanished from Google",n:'scB'},{l:"More sales, tiny budget",n:'scC'},{l:"Back to menu 📋",n:'menu'}] },
+  scA:{ msgs:["🎬 A client's Google Ads get loads of clicks but no leads. 😟","Where do you look first?"],
+    choices:[{l:"The Search Terms report",n:'scAr'},{l:"Just raise the budget",n:'scAw'}] },
+  scAr:{ msgs:["Exactly. ✅","The Search Terms report shows what people actually typed.","You're probably paying for irrelevant searches, add them as negative keywords.","Then check the landing page matches the ad, and that conversion tracking is firing in GA4."],
+    choices:[{l:"Another situation 🎬",n:'scenarios'},{l:"Back to menu 📋",n:'menu'}] },
+  scAw:{ msgs:["Careful! ❌","More budget on a leaky campaign just wastes more money, faster.","Find the leak first: check Search Terms for junk clicks, and make sure the landing page and conversion tracking actually work."],
+    choices:[{l:"Try another 🎬",n:'scenarios'},{l:"Back to menu 📋",n:'menu'}] },
+  scB:{ msgs:["🎬 A client's top page suddenly vanished from Google. 😱","What do you check first?"],
+    choices:[{l:"Is it still indexed?",n:'scBr'},{l:"Rewrite the whole page",n:'scBw'}] },
+  scBr:{ msgs:["Yes! ✅","Open Search Console → URL Inspection. If it's not indexed, that's your answer.","Could be a stray \"noindex\", a block, or an error. Fix it and request indexing.","Also check it actually vanished and didn't just drop a few positions."],
+    choices:[{l:"Another situation 🎬",n:'scenarios'},{l:"Back to menu 📋",n:'menu'}] },
+  scBw:{ msgs:["Slow down. ❌","Never rewrite before you diagnose. Check indexing first in Search Console.","If Google can't see the page, no amount of rewriting will bring it back."],
+    choices:[{l:"Try another 🎬",n:'scenarios'},{l:"Back to menu 📋",n:'menu'}] },
+  scC:{ msgs:["🎬 A client wants more sales but has a tiny budget. 💸","What's the smart play?"],
+    choices:[{l:"Tight, high-intent keywords + retargeting",n:'scCr'},{l:"Broad match everything",n:'scCw'}] },
+  scCr:{ msgs:["Spot on. ✅","With little money, target high-intent, transactional keywords (people ready to buy now).","Use tight match types and negatives so nothing's wasted.","Retarget past visitors cheaply on Meta. Every rand has to work."],
+    choices:[{l:"Another situation 🎬",n:'scenarios'},{l:"Back to menu 📋",n:'menu'}] },
+  scCw:{ msgs:["Risky. ❌","Broad match on a tiny budget burns cash on random searches fast.","Go tight and high-intent instead, and retarget warm visitors who already know the brand."],
+    choices:[{l:"Try another 🎬",n:'scenarios'},{l:"Back to menu 📋",n:'menu'}] },
+  finish:{ msgs:["Love it. 🎉 You've got the basics down.","Click any tool on the map to see how it works, or hit “Learn the basics” for the deep dive.","I'll be bottom-right if you need me. 👷"],
+    choices:[{l:"Back to menu 📋",n:'menu'},{l:"Let's go 🚀",n:'__close'}] },
+};
+const chatscrim=document.getElementById('chatscrim'), feed=document.getElementById('feed'), choicesEl=document.getElementById('choices');
+let chatBusy=false;
+function openChat(){ chatscrim.classList.add('show'); feed.innerHTML=''; choicesEl.innerHTML=''; goNode('start'); }
+function closeChat(){ chatscrim.classList.remove('show'); }
+function addMsg(text,who){ const m=document.createElement('div'); m.className='msg '+who; m.textContent=text; feed.appendChild(m); feed.scrollTop=feed.scrollHeight; }
+function showTyping(){ const t=document.createElement('div'); t.className='typing-d'; t.id='typingDots'; t.innerHTML='<i></i><i></i><i></i>'; feed.appendChild(t); feed.scrollTop=feed.scrollHeight; }
+function hideTyping(){ const t=document.getElementById('typingDots'); if(t)t.remove(); }
+function openChatAbout(name){
+  const t=TOOLS.find(x=>x.name===name); if(!t) return;
+  const d=DETAIL[name]||{};
+  const msgs=[`Let's talk about ${t.name}. 👷`, t.what, "We use it for: "+t.use];
+  if(d.example) msgs.push("For example — "+d.example);
+  msgs.push("Want to keep exploring?");
+  const node={ msgs, choices:[{l:"Explore other topics 📋",n:'menu'},{l:"Close chat",n:'__close'}] };
+  chatscrim.classList.add('show'); feed.innerHTML=''; choicesEl.innerHTML=''; goNode(node);
+}
+function goNode(id){
+  if(id==='__close'){ closeChat(); return; }
+  if(id==='learn'){ closeChat(); showMode('learn'); return; }
+  const node=(typeof id==='string')?CHAT[id]:id; if(!node) return;
+  chatBusy=true; choicesEl.innerHTML='';
+  let i=0;
+  (function next(){
+    if(i>=node.msgs.length){
+      node.choices.forEach(c=>{
+        const b=document.createElement('button'); b.textContent=c.l;
+        b.onclick=()=>{ if(chatBusy)return; addMsg(c.l,'me'); choicesEl.innerHTML=''; goNode(c.n); };
+        choicesEl.appendChild(b);
+      });
+      chatBusy=false; return;
+    }
+    showTyping();
+    setTimeout(()=>{ hideTyping(); addMsg(node.msgs[i],'bot'); i++; next(); }, 750+Math.min(node.msgs[i].length*14,900));
+  })();
+}
+
+/* mode switch — map / learn / doc */
+function showMode(m){
+  document.getElementById('home').classList.toggle('show', m==='home');
+  document.getElementById('map').style.display = (m==='map')?'block':'none';
+  document.getElementById('learn').classList.toggle('show', m==='learn');
+  document.getElementById('howto').classList.toggle('show', m==='howto');
+  document.getElementById('doc').classList.toggle('show', m==='doc');
+  document.getElementById('btnHome').classList.toggle('on', m==='home');
+  document.getElementById('btnMap').classList.toggle('on', m==='map');
+  document.getElementById('btnLearn').classList.toggle('on', m==='learn');
+  document.getElementById('btnHowto').classList.toggle('on', m==='howto');
+  document.getElementById('btnDoc').classList.toggle('on', m==='doc');
+  const ds=document.querySelector('.deskscene'); if(ds) ds.style.display=(m==='home')?'':'none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+showMode('home');
+
+/* ===== how-to guides ===== */
+const GUIDES=[
+  {icon:'📊', title:'Pull a monthly traffic report (GA4)', when:'When a client wants to know who visited and where from.',
+    steps:["Open GA4 and select the right property (client) at the top.","Go to Reports → Acquisition → Traffic acquisition.","Set the date range top-right, and tick Compare → last period to show growth.","Read the table: sessions by channel (Organic, Paid, Direct, Social, Referral).","Click the Share / export icon to download as PDF or send to Sheets."],
+    tip:"For conversions, check Reports → Engagement → Conversions, or build a custom view in Explore."},
+  {icon:'🚫', title:'Add a negative keyword (Google Ads)', when:"When you're paying for searches that aren't relevant.",
+    steps:["Open the campaign and go to the Search terms report.","Scan for terms that got clicks but make no sense for the client.","Tick the box next to the irrelevant term.","Click \"Add as negative keyword\".","Choose the level: campaign is usually the safest place to block it."],
+    tip:"Keep a shared negative list for words you always want blocked, like \"free\", \"jobs\", \"cheap\"."},
+  {icon:'🔎', title:'Check if a page is indexed (Search Console)', when:"When a page is getting no organic traffic.",
+    steps:["Open Search Console and pick the right property.","Paste the page URL into the \"Inspect any URL\" bar at the top.","Read the result: \"URL is on Google\" = indexed, \"not on Google\" = not indexed.","If it's not indexed, read the reason it gives.","Click \"Request Indexing\" to ask Google to crawl it."],
+    tip:"For a whole-site view, use the Pages report under Indexing."},
+  {icon:'🎯', title:'Set up conversion tracking (GTM + GA4)', when:'When a client wants to count form fills or button clicks.',
+    steps:["In GTM, create a Trigger for the action (form submit or button click).","Create a GA4 Event tag and connect it to that trigger.","Click Preview and do the action on the live site to confirm it fires.","Submit / publish the GTM container.","In GA4, go to Admin → Events and mark the event as a \"key event\"."],
+    tip:"Name events clearly and consistently, e.g. \"generate_lead\", so reporting stays clean."},
+  {icon:'🔑', title:'Do keyword research (Ahrefs / SEMrush)', when:'When planning ads or SEO content for a client.',
+    steps:["Brainstorm a few \"seed\" keywords a customer would actually use.","Put them into Ahrefs Keywords Explorer or SEMrush Keyword Magic Tool.","Check volume (how many search it) and difficulty (how hard to rank).","Filter for the right intent, usually commercial or transactional for ads.","Group similar keywords into themes, one theme per ad group or page.","Export the final list to a sheet."],
+    tip:"Long-tail keywords (longer and specific) are cheaper and convert better."},
+  {icon:'🐸', title:'Run a technical SEO audit (Screaming Frog)', when:'Before a pitch, or when a site has technical problems.',
+    steps:["Open Screaming Frog and paste the site URL in the bar.","Click Start and let it crawl (big sites take a while).","Check the Response Codes tab for 404s and redirects.","Check Page Titles and Meta Descriptions for missing or duplicate ones.","Use the right-hand Overview panel to spot the biggest issues.","Export the problem lists to share with the team."],
+    tip:"The free version crawls up to 500 URLs, which is fine for smaller sites."},
+  {icon:'🔁', title:'Create a retargeting audience (Meta)', when:'To re-show ads to people who already visited the site.',
+    steps:["Make sure the Meta Pixel is installed (via GTM) and firing.","In Meta Ads Manager, open the Audiences section.","Click Create Audience → Custom Audience → Website.","Choose \"All website visitors\" and a time window, e.g. last 30 days.","Name it clearly and save.","Select that audience when you build your campaign."],
+    tip:"A reminder or discount ad to past visitors usually beats cold ads by a mile."},
+  {icon:'✍️', title:'Write a search ad (Google Ads)', when:'When you need ad copy that actually converts.',
+    steps:["Headline 1: lead with the seed keyword, matching what they searched.","Headline 2: a clear call to action, e.g. \"Call Now\" or \"Get a Free Quote\".","Headline 3: a hook about the business, e.g. trust, experience or a guarantee.","Description 1: what the product or service actually is.","Description 2: credibility and reassurance about the business.","Add a few extra headlines so Google can test combinations."],
+    tip:"Keep the seed keyword in Headline 1, it's what makes your ad jump out on the page."},
+  {icon:'🗺️', title:'Submit a sitemap (Search Console)', when:'When launching a site or after big changes, so Google finds every page.',
+    steps:["Find the sitemap URL, usually yoursite.co.za/sitemap.xml.","Open Search Console and pick the right property.","Go to Indexing → Sitemaps in the left menu.","Paste the sitemap URL and click Submit.","Check back later for \"Success\" and the number of pages discovered."],
+    tip:"A sitemap helps Google find pages faster, but it doesn't guarantee indexing."},
+  {icon:'🛠️', title:'Build a campaign offline (Google Ads Editor)', when:'When building or heavily editing a big campaign.',
+    steps:["Open Editor and click \"Get latest changes\" for the account.","Create the campaign, then ad groups, keywords and ads offline.","Use copy/paste and find-and-replace to speed up repetitive work.","Review everything carefully.","Click \"Post\" to push it all live."],
+    tip:"Always Get latest changes first, or you risk overwriting someone else's work."},
+  {icon:'🛒', title:'Fix a disapproved product (Merchant Centre)', when:'When a product stops showing in Shopping ads.',
+    steps:["Open Merchant Centre and go to Products → Diagnostics.","Find the disapproved product and read the reason given.","Common fixes: add a missing GTIN, correct the price or availability, or meet a policy.","Fix it in the feed (or the source the feed pulls from).","Wait for the feed to re-process, then confirm it's approved."],
+    tip:"Check Diagnostics weekly, disapprovals are normal and easy to miss."},
+  {icon:'🎨', title:'Make an on-brand graphic (Canva)', when:'When you need a social post or ad creative.',
+    steps:["Open Canva in the Top Click team account.","Start from a template, or set the exact size for the platform.","Apply the client's Brand Kit (colours, fonts, logo).","Add your text and images, keep it clean and on-brand.","Use Resize to make other sizes from the same design.","Export as PNG/JPG and save to the shared client folder."],
+    tip:"Work in the team account so nothing important is stuck on a personal login."},
+  {icon:'🕵️', title:'Spy on a competitor (Ahrefs)', when:'When you want to know why a competitor outranks your client.',
+    steps:["Open Ahrefs Site Explorer and paste the competitor's domain.","Check Top Pages to see what brings them the most traffic.","Check Backlinks to see who's linking to them.","Use Content Gap to find keywords they rank for and your client doesn't.","Build a plan to target those gaps and earn similar links."],
+    tip:"Don't waste credits browsing, go in knowing exactly what you're looking for."},
+  {icon:'📱', title:'Launch a Meta campaign (Facebook / Instagram)', when:'When running paid social for a client.',
+    steps:["In Ads Manager, click Create and pick your objective (e.g. leads or sales).","Set the budget and schedule at the ad set level.","Choose the audience: fresh targeting, or a saved retargeting/lookalike audience.","Pick placements, or let Meta optimise them for you.","Upload the creative (made in Canva) and write the copy.","Review and publish."],
+    tip:"Check the Pixel is firing first, or you won't be able to track or retarget."},
+];
+const howtoList=document.getElementById('howtoList');
+GUIDES.forEach((g,i)=>{
+  const d=document.createElement('div'); d.className='guide';
+  d.innerHTML=`<div class="ghead" onclick="this.parentNode.classList.toggle('open')">
+      <span class="gicon">${g.icon}</span>
+      <span class="gtitle"><b>${g.title}</b><span>${g.when}</span></span>
+      <span class="chev">›</span>
+    </div>
+    <div class="gbody">
+      <ol>${g.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+      <div class="gtip">💡 ${g.tip}</div>
+    </div>`;
+  howtoList.appendChild(d);
+});
+</script>
+</body>
+</html>
